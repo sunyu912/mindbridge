@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 </head>
 <body>
@@ -34,8 +34,8 @@
         </p>
         <div class="btn-row reveal">
           <a class="btn btn-terra" href="knowledge.html"><span lang="zh-CN">了解自闭症</span><span lang="en">Understand autism</span></a>
-          <a class="btn" href="volunteer.html"><span lang="zh-CN">成为志愿者</span><span lang="en">Volunteer</span></a>
-          <a class="btn btn-ghost" href="shop.html"><span lang="zh-CN">社群商店</span><span lang="en">Shop</span></a>
+          <a class="btn" href="map.html"><span lang="zh-CN">打开星光地图</span><span lang="en">Open the map</span></a>
+          <a class="btn btn-ghost" href="volunteer.html"><span lang="zh-CN">成为志愿者</span><span lang="en">Volunteer</span></a>
         </div>
       </div>
       <div class="hero-art reveal">
@@ -51,6 +51,21 @@
       <div><b><span lang="zh-CN">本人参与</span><span lang="en">Nothing about us without us</span></b><span><span lang="zh-CN">邀请自闭症人士与家庭共同设计内容</span><span lang="en">Autistic people and families help shape the content</span></span></div>
       <div><b><span lang="zh-CN">公开透明</span><span lang="en">Transparent</span></b><span><span lang="zh-CN">只展示已发生、可核验的数据</span><span lang="en">We only show numbers that are real and verifiable</span></span></div>
       <div><b><span lang="zh-CN">清楚边界</span><span lang="en">Clear limits</span></b><span><span lang="zh-CN">不提供诊断、治疗或紧急服务</span><span lang="en">No diagnosis, treatment or crisis services</span></span></div>
+    </div>
+  </section>
+
+  <!-- ============ STARLIGHT MAP ============ -->
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="map-teaser reveal">
+        <div>
+          <span class="eyebrow"><span lang="zh-CN">新 · 星光地图</span><span lang="en">New · Starlight Map</span></span>
+          <h2><span lang="zh-CN">公益商业生态圈，一张地图看全</span><span lang="en">The whole inclusive ecosystem on one map</span></h2>
+          <p><span lang="zh-CN">去哪里买一杯自闭症青年做的咖啡？哪些企业提供就业机会？身边有哪些教育支持机构？点开地图上的任意一点，直接看到地址、介绍和咨询入口。</span><span lang="en">Where can you buy a coffee made by an autistic barista? Which employers are hiring? What education support is nearby? Tap any pin for the address, what the place does and where to ask.</span></p>
+          <a class="btn btn-terra" href="map.html"><span lang="zh-CN">打开星光地图</span><span lang="en">Open the Starlight Map</span></a>
+        </div>
+        <div class="map-teaser-nums" data-map-teaser></div>
+      </div>
     </div>
   </section>
 
@@ -242,10 +257,11 @@
 
 <footer id="site-footer"></footer>
 
+<script src="data/map-places.js?v=1"></script>
 <script src="data/articles-knowledge.js?v=4"></script>
 <script src="data/articles-parents.js?v=4"></script>
 <script src="data/articles-news.js?v=4"></script>
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 <script>
 (function () {
   // dot fields: highlight the "1"

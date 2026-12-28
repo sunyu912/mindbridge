@@ -694,3 +694,16 @@ html[data-lang="zh"] .hero-split h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); l
 .hero h1 em { position: relative; white-space: nowrap; }
 .hero h1 em::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: -.04em; height: .14em; border-radius: 99px; background: var(--rainbow); opacity: .85; }
 .cta-band::after { border-color: rgba(255,255,255,.1); }
+
+/* ---------- Starlight Map teaser (home) ---------- */
+.map-teaser { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(32px, 5vw, 60px); border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.map-teaser::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--rainbow); }
+.map-teaser h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 14px 0 12px; }
+.map-teaser p { color: var(--ink-2); margin: 0 0 22px; max-width: 34em; }
+.map-teaser-nums { display: grid; gap: 12px; }
+.map-teaser-nums a { display: grid; grid-template-columns: 44px auto 1fr; gap: 14px; align-items: center; padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.map-teaser-nums a:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+.map-teaser-nums svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--cc); color: #fff; }
+.map-teaser-nums b { font: 600 1.9rem/1 var(--serif-en); min-width: 1.4em; }
+.map-teaser-nums span { color: var(--ink-2); font-weight: 600; }
+@media (max-width: 860px) { .map-teaser { grid-template-columns: 1fr; } }

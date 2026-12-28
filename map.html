@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星光地图 · 公益商业生态圈 · MindBridge</title>
+<meta name="mb-title-zh" content="星光地图 · 公益商业生态圈 · MindBridge">
+<meta name="mb-title-en" content="Starlight Map · Inclusive Ecosystem · MindBridge">
+<meta name="description" content="一张可点击的地图：支持自闭症青年就业的公益门店、包容就业的企业与培训机构、教育与家庭支持机构。A clickable map of shops, employers and education resources that include autistic people.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="js/vendor/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="css/site.css?v=5">
+<script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
+<style>
+  :root { --c-shop: #d9731a; --c-work: #2f6fd6; --c-edu: #3f8f4a; }
+  .map-hero { padding: clamp(48px, 7vw, 88px) 0 clamp(28px, 4vw, 44px); }
+  .map-hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.6rem); max-width: 20ch; margin: 18px 0 18px; }
+  .map-hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 64px); align-items: end; }
+  .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tally div { padding: 20px 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+  .tally b { display: block; font: 600 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 var(--serif-en); color: var(--ink); }
+  .tally span { font-size: .86em; color: var(--ink-3); }
+  .tally-note { font-size: .84em; color: var(--ink-3); margin: 12px 2px 0; }
+  @media (max-width: 900px) { .map-hero-grid { grid-template-columns: 1fr; } }
+
+  /* toolbar */
+  .map-bar { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; font-size: .95em; cursor: pointer; }
+  .cat-btn svg { width: 18px; height: 18px; color: var(--cc, var(--ink-3)); }
+  .cat-btn small { font-weight: 500; color: var(--ink-3); }
+  .cat-btn[aria-pressed="true"] { background: var(--cc, var(--ink)); border-color: var(--cc, var(--ink)); color: #fff; }
+  .cat-btn[aria-pressed="true"] svg, .cat-btn[aria-pressed="true"] small { color: #fff; }
+  .cat-btn[data-cat="shop"] { --cc: var(--c-shop); } .cat-btn[data-cat="work"] { --cc: var(--c-work); } .cat-btn[data-cat="edu"] { --cc: var(--c-edu); }
+  .map-bar input, .map-bar select { font: inherit; font-size: .95em; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); min-width: 0; }
+  .map-bar input { width: 230px; }
+  .map-bar input:focus, .map-bar select:focus, .cat-btn:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 4px var(--indigo-soft); }
+  @media (max-width: 900px) { .map-bar { grid-template-columns: 1fr 1fr; } .cats { grid-column: 1 / -1; } .map-bar input { width: 100%; } }
+
+  /* layout */
+  .map-shell { display: grid; grid-template-columns: 380px 1fr; height: min(720px, 82vh); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
+  .map-list { overflow-y: auto; border-right: 1px solid var(--line); overscroll-behavior: contain; }
+  .map-count { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 12px 18px; font-size: .86em; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+  .place { display: grid; grid-template-columns: 10px 1fr; gap: 12px; width: 100%; text-align: left; padding: 15px 18px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; cursor: pointer; }
+  .place:hover, .place:focus-visible { background: var(--paper-2); outline: none; }
+  .place[aria-current="true"] { background: var(--indigo-soft); }
+  .place i { width: 10px; height: 10px; border-radius: 50%; margin-top: .55em; background: var(--cc); }
+  .place[data-cat="shop"], .pop[data-cat="shop"] { --cc: var(--c-shop); } .place[data-cat="work"], .pop[data-cat="work"] { --cc: var(--c-work); } .place[data-cat="edu"], .pop[data-cat="edu"] { --cc: var(--c-edu); }
+  .place strong { display: block; font-size: 1em; line-height: 1.45; }
+  .place em { font-style: normal; display: block; font-size: .84em; color: var(--ink-3); margin-top: 2px; }
+  .map-empty { padding: 40px 22px; color: var(--ink-3); text-align: center; }
+  #map { height: 100%; min-height: 320px; background: var(--paper-2); z-index: 0; }
+  @media (max-width: 900px) { .map-shell { grid-template-columns: 1fr; height: auto; } #map { height: 62vh; order: -1; } .map-list { max-height: 440px; border-right: 0; border-top: 1px solid var(--line); } }
+
+  /* leaflet theming */
+  .leaflet-container { font: inherit; }
+  .leaflet-tile-pane { filter: sepia(.22) saturate(.85) brightness(1.02); }
+  :root[data-theme="dark"] .leaflet-tile-pane { filter: invert(.92) hue-rotate(180deg) saturate(.6) brightness(.9); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tile-pane { filter: invert(.92) hue-rotate(180deg) saturate(.6) brightness(.9); } }
+  .pin { --cc: var(--c-shop); width: 34px; height: 42px; position: relative; }
+  .pin.work { --cc: var(--c-work); } .pin.edu { --cc: var(--c-edu); }
+  .pin::before { content: ""; position: absolute; left: 3px; top: 0; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--cc); border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(29,36,51,.35); }
+  .pin svg { position: absolute; left: 9px; top: 6px; width: 16px; height: 16px; color: #fff; }
+  .pin.on::before { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .cluster { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--indigo); color: #fff; font: 700 14px/1 var(--sans-en); border: 3px solid #fff; box-shadow: 0 3px 10px rgba(29,36,51,.35); }
+  :root[data-theme="dark"] .cluster { background: #1d3a6e; }
+  .leaflet-popup-content-wrapper { border-radius: 18px; background: var(--card); color: var(--ink); box-shadow: var(--shadow-lg); }
+  .leaflet-popup-tip { background: var(--card); }
+  .leaflet-popup-content { margin: 18px 20px 16px; width: 300px !important; max-width: 72vw; line-height: 1.6; }
+  .pop .k { display: inline-flex; align-items: center; gap: 6px; font-size: .78em; font-weight: 700; color: var(--cc); letter-spacing: .04em; }
+  .pop .k svg { width: 15px; height: 15px; }
+  .pop .wait { margin-left: 8px; font-size: .74em; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--terra-soft); color: var(--terra); }
+  .pop h3 { font-size: 1.12rem; margin: 6px 0 4px; line-height: 1.4; }
+  .pop .where { font-size: .86em; color: var(--ink-3); margin: 0 0 8px; }
+  .pop p { margin: 0 0 10px; font-size: .92em; color: var(--ink-2); }
+  .pop .acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
+  .pop .acts a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; font-size: .84em; font-weight: 600; text-decoration: none; border: 1.5px solid var(--line); color: var(--ink); background: var(--card); }
+  .pop .acts a.main { background: var(--cc); border-color: var(--cc); color: #fff; }
+  .pop .acts a:hover { border-color: var(--ink); }
+  .pop .acts svg { width: 14px; height: 14px; }
+  .pop .src { font-size: .78em; color: var(--ink-3); margin: 0; border-top: 1px solid var(--line); padding-top: 8px; }
+  .pop .src a { color: inherit; }
+
+  /* below the map */
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .way { padding: 28px; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--cc); display: grid; gap: 8px; align-content: start; }
+  .way h3 { font-size: 1.25rem; } .way p { margin: 0; color: var(--ink-2); font-size: .95em; }
+  .way a { font-weight: 600; margin-top: 6px; }
+  @media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
+  .chan { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .chan a { display: grid; gap: 6px; padding: 22px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .chan a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .chan small { color: var(--terra); font-weight: 700; letter-spacing: .04em; }
+  .chan strong { font-size: 1.05em; line-height: 1.45; }
+  .chan span.d { font-size: .9em; color: var(--ink-2); }
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: ph; }
+  .phase { padding: 28px; border-radius: var(--radius-lg); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); display: grid; gap: 8px; align-content: start; }
+  .phase .n { font: 500 1rem/1 var(--serif-en); color: #f2b089; letter-spacing: .08em; }
+  .phase h3 { color: #fff; font-size: 1.35rem; } .phase p { margin: 0; color: #d4dcea; font-size: .95em; }
+  .phase .chip { margin-top: 6px; }
+  @media (max-width: 860px) { .phases { grid-template-columns: 1fr; } }
+  .bg-ink .lede a { color: #fff; }
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .checklist li { padding: 14px 0 14px 34px; border-top: 1px solid var(--line); position: relative; color: var(--ink-2); }
+  .checklist li::before { content: ""; position: absolute; left: 4px; top: 1.35em; width: 14px; height: 8px; border-left: 2.5px solid var(--sage); border-bottom: 2.5px solid var(--sage); transform: rotate(-45deg); }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="map-hero">
+    <div class="wrap map-hero-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span lang="zh-CN">星光地图 · 公益商业生态圈</span><span lang="en">Starlight Map · inclusive ecosystem</span></span>
+        <h1><span lang="zh-CN">一张地图，找到可以参与的每一处</span><span lang="en">One map of every place you can take part</span></h1>
+        <p class="lede"><span lang="zh-CN">去一家由自闭症青年参与经营的小店消费，联系一家提供就业机会的企业，或找到身边的教育与家庭支持机构。点开地图上的任意一点，就能看到地址、介绍和咨询入口。</span><span lang="en">Buy from a shop run with autistic young adults, reach an employer that hires them, or find education and family support nearby. Tap any pin for the address, what the place does and where to ask.</span></p>
+        <div class="btn-row mt-2">
+          <a class="btn btn-terra" href="#explore"><span lang="zh-CN">打开地图</span><span lang="en">Open the map</span></a>
+          <a class="btn btn-ghost" href="#add"><span lang="zh-CN">推荐一个地点</span><span lang="en">Suggest a place</span></a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="tally" aria-live="polite">
+          <div><b id="nPlaces">–</b><span><span lang="zh-CN">个地点</span><span lang="en">places</span></span></div>
+          <div><b id="nCities">–</b><span><span lang="zh-CN">座城市</span><span lang="en">cities</span></span></div>
+          <div><b id="nProv">–</b><span><span lang="zh-CN">个省级地区</span><span lang="en">provinces &amp; regions</span></span></div>
+        </div>
+        <p class="tally-note"><span lang="zh-CN">数字由地图数据实时统计。每个地点都附公开来源，核验于 <span data-checked></span>。</span><span lang="en">Counted live from the map data. Every place cites a public source, last checked <span data-checked></span>.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="section-tight" id="explore" style="padding-top:0">
+    <div class="wrap">
+      <div class="map-bar">
+        <div class="cats" role="group" aria-label="Category / 类别" id="cats"></div>
+        <select id="region" aria-label="Region / 地区"></select>
+        <input id="q" type="search" data-ph-zh="搜索名称或城市" data-ph-en="Search name or city" aria-label="Search / 搜索">
+      </div>
+      <div class="map-shell">
+        <div class="map-list" id="list" tabindex="-1"></div>
+        <div id="map" role="application" aria-label="Map / 地图"></div>
+      </div>
+      <noscript><p class="note-box">此地图需要 JavaScript。 This map needs JavaScript.</p></noscript>
+      <div class="note-box mt-2"><span data-icon="info"></span><div>
+        <p><span lang="zh-CN">出发前请先致电或查看机构官方渠道确认营业时间与地址：小店可能搬迁或调整。地图上的位置为大致位置。收录不代表 MindBridge 为其背书，也不代表这些机构认可本项目。</span><span lang="en">Please call or check the organisation's own channels before you go — small shops move and change hours. Pin positions are approximate. A listing is not an endorsement by MindBridge, nor by the organisation of this project.</span></p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ THREE WAYS ============ -->
+  <section class="section bg-2">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span lang="zh-CN">三种参与方式</span><span lang="en">Three ways to take part</span></span>
+        <h2><span lang="zh-CN">让善意变成一份可持续的工作</span><span lang="en">Turning goodwill into work that lasts</span></h2>
+        <p class="lede"><span lang="zh-CN">一次性的捐赠会用完；一杯咖啡、一盒饺子带来的收入，可以让一家公益门店继续发工资。这张地图想做的，就是把愿意出一份力的人带到门口。</span><span lang="en">A one-off donation runs out. Income from a cup of coffee or a box of dumplings keeps a social enterprise paying wages. This map exists to bring willing people to the door.</span></p>
+      </div>
+      <div class="ways">
+        <div class="way reveal" style="--cc:var(--c-shop)">
+          <span class="card-icon terra" data-icon="store"></span>
+          <h3><span lang="zh-CN">公益门店：去消费</span><span lang="en">Shops: go and buy</span></h3>
+          <p><span lang="zh-CN">咖啡店、烘焙店、饺子馆、花店、洗车行。自闭症与心智障碍青年在这里上班。</span><span lang="en">Cafés, bakeries, dumpling shops, florists, car washes where autistic and intellectually disabled young adults work.</span></p>
+          <a href="#explore" data-go="shop"><span lang="zh-CN">只看公益门店 →</span><span lang="en">Show shops only →</span></a>
+        </div>
+        <div class="way reveal" style="--cc:var(--c-work)">
+          <span class="card-icon" data-icon="briefcase"></span>
+          <h3><span lang="zh-CN">包容就业：去联系</span><span lang="en">Inclusive work: get in touch</span></h3>
+          <p><span lang="zh-CN">雇用自闭症员工的企业，以及提供职业训练、支持性就业和就业辅导的机构。</span><span lang="en">Employers that hire autistic staff, and organisations offering vocational training, supported employment and job coaching.</span></p>
+          <a href="#explore" data-go="work"><span lang="zh-CN">只看就业机会 →</span><span lang="en">Show employment only →</span></a>
+        </div>
+        <div class="way reveal" style="--cc:var(--c-edu)">
+          <span class="card-icon sage" data-icon="school"></span>
+          <h3><span lang="zh-CN">教育支持：去咨询</span><span lang="en">Education: ask for help</span></h3>
+          <p><span lang="zh-CN">公办与非营利的教育、早期干预和家长互助机构。请以机构官方信息为准。</span><span lang="en">Public and non-profit schools, early-intervention centres and parent organisations. Rely on each organisation's own information.</span></p>
+          <a href="#explore" data-go="edu"><span lang="zh-CN">只看教育支持 →</span><span lang="en">Show education only →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOLUNTEER CHANNELS ============ -->
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span lang="zh-CN">公益参与入口</span><span lang="en">Ways to volunteer</span></span>
+        <h2><span lang="zh-CN">不在地图上的参与方式</span><span lang="en">Ways to help that are not a place</span></h2>
+        <p class="lede"><span lang="zh-CN">全国性的志愿服务平台、公益项目，以及在小红书、抖音、快手上查找本地自闭症公益活动的入口。</span><span lang="en">National volunteering platforms and programmes, plus shortcuts for finding local autism-related activities on Xiaohongshu, Douyin and Kuaishou.</span></p>
+      </div>
+      <div class="chan" id="chan"></div>
+      <div class="note-box terra mt-3"><span data-icon="shield"></span><div>
+        <p><span lang="zh-CN">社交平台上的内容由用户发布，未经 MindBridge 核实。报名任何活动前，请确认主办方是登记在册的机构；未成年人请与家长一起决定。</span><span lang="en">Posts on social platforms are user-generated and not checked by MindBridge. Before signing up for anything, confirm the organiser is a registered organisation; if you are under 18, decide together with a parent.</span></p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="section bg-ink" id="plan">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span lang="zh-CN">星光、星梦、星之家</span><span lang="en">Starlight · Star Dream · Star Home</span></span>
+        <h2><span lang="zh-CN">从福建的几家小店开始</span><span lang="en">It started with a handful of shops in Fujian</span></h2>
+        <p class="lede"><span lang="zh-CN">这些门店的信息原本散落各处，公众很难知道，也就很难支持。MindBridge 的手绘地图计划分三步把它们连起来；这张线上地图是它的可点击版本。</span><span lang="en">Information about these shops was scattered, so people could not find them — or support them. MindBridge's hand-drawn map project links them in three steps; this online map is its clickable edition.</span> <a href="https://www.xiaohongshu.com/discovery/item/694a4aff000000000d03a19e?xsec_source=app_share&amp;xsec_token=CBZnksRhoROKRw1MWBSfBU9R2Z5luYlWLSOSwHapahgz8%3D" target="_blank" rel="noopener"><span lang="zh-CN">查看项目起点（小红书）↗</span><span lang="en">See where it began (Xiaohongshu) ↗</span></a></p>
+      </div>
+      <div class="phases">
+        <div class="phase reveal">
+          <span class="n">01 · <span lang="zh-CN">星光</span><span lang="en">Starlight</span></span>
+          <h3><span lang="zh-CN">福建试点</span><span lang="en">Fujian pilot</span></h3>
+          <p><span lang="zh-CN">调研福州、厦门、泉州、莆田、宁德的公益门店，制作首版手绘地图，在门店、社区服务中心等处提供取阅。</span><span lang="en">Survey shops in Fuzhou, Xiamen, Quanzhou, Putian and Ningde; make the first hand-drawn map and offer it in shops and community centres.</span></p>
+          <span class="chip sage"><span class="dot"></span><span lang="zh-CN">已上线 <b id="nFj">–</b> 处</span><span lang="en"><b id="nFjEn">–</b> places online</span></span>
+        </div>
+        <div class="phase reveal">
+          <span class="n">02 · <span lang="zh-CN">星梦</span><span lang="en">Star Dream</span></span>
+          <h3><span lang="zh-CN">全国与香港</span><span lang="en">Mainland China &amp; Hong Kong</span></h3>
+          <p><span lang="zh-CN">把门店拓展到 20 家以上，并加入包容就业的企业和教育支持机构。</span><span lang="en">Grow past 20 shops, and add inclusive employers and education support.</span></p>
+          <span class="chip sage"><span class="dot"></span><span lang="zh-CN">已上线 <b id="nShop">–</b> 家门店</span><span lang="en"><b id="nShopEn">–</b> shops online</span></span>
+        </div>
+        <div class="phase reveal">
+          <span class="n">03 · <span lang="zh-CN">星之家</span><span lang="en">Star Home</span></span>
+          <h3><span lang="zh-CN">国际延伸</span><span lang="en">Going international</span></h3>
+          <p><span lang="zh-CN">双语地图延伸到美国及其他国家和地区的同类门店。</span><span lang="en">A bilingual map extended to similar shops in the U.S. and elsewhere.</span></p>
+          <span class="chip terra"><span lang="zh-CN">筹备中</span><span lang="en">In preparation</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW WE CHECK / ADD ============ -->
+  <section class="section" id="add">
+    <div class="wrap grid grid-2" style="gap:clamp(28px,5vw,64px);align-items:start">
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:20px">
+          <span class="eyebrow"><span lang="zh-CN">收录标准</span><span lang="en">How a place gets listed</span></span>
+          <h2><span lang="zh-CN">每个点都能查到来源</span><span lang="en">Every pin can be traced</span></h2>
+        </div>
+        <ul class="checklist">
+          <li><span lang="zh-CN">有至少一个公开来源：机构官网、政府或残联网站、正规媒体报道。</span><span lang="en">At least one public source: the organisation's own site, a government or disability-federation site, or established news media.</span></li>
+          <li><span lang="zh-CN">来源链接放在每个地点的卡片里，任何人都可以复核。</span><span lang="en">The source link sits in each place's card so anyone can re-check it.</span></li>
+          <li><span lang="zh-CN">无法确认仍在营业的，标注“待复核”。</span><span lang="en">Places we could not confirm as still open are marked "to re-check".</span></li>
+          <li><span lang="zh-CN">教育类优先收录公办和非营利机构；不收录宣称“治愈”自闭症的机构。</span><span lang="en">For education we list public and non-profit bodies first, and nothing that claims to "cure" autism.</span></li>
+          <li><span lang="zh-CN">不公开任何自闭症人士的姓名、照片或个人故事。</span><span lang="en">No autistic person's name, photo or personal story is published.</span></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span lang="zh-CN">推荐地点，或更正信息</span><span lang="en">Suggest a place, or fix one</span></h3>
+        <p><span lang="zh-CN">知道一家值得被看见的门店、企业或机构？发现地址变了、店已停业？请告诉我们名称、城市和一个可以核实的链接。</span><span lang="en">Know a shop, employer or organisation that deserves to be seen? Spotted a changed address or a closure? Send us the name, the city and one link we can verify.</span></p>
+        <div class="btn-row mt-2">
+          <a class="btn btn-terra" href="partners.html#apply"><span lang="zh-CN">提交线索</span><span lang="en">Send a tip</span></a>
+          <a class="btn btn-ghost" href="volunteer.html"><span lang="zh-CN">成为地图志愿者</span><span lang="en">Help check the map</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/site.js?v=5"></script>
+<script src="js/vendor/leaflet/leaflet.js"></script>
+<script src="js/vendor/markercluster/leaflet.markercluster.js"></script>
+<script src="data/map-places.js?v=1"></script>
+<script src="js/map.js?v=1"></script>
+</body>
+</html>

@@ -15,6 +15,9 @@ python3 -m http.server 8765
 | `article.html?id=…` | Article reader (all 17 articles) |
 | `education.html`, `employment.html` | Education & campus support, Work & life skills |
 | `volunteer.html`, `shop.html`, `partners.html`, `about.html` | Volunteer Center, Community Shop, Partners, About + FAQ + Safety + Sources |
+| `map.html` | Starlight Map: clickable map of inclusive shops, employers and education support (Leaflet + OpenStreetMap tiles, both vendored under `js/vendor/`) |
+| `data/map-places.js` | Map places and volunteer channels. Every place carries a public source URL |
+| `js/map.js` | Map page behaviour: filters, list, popups, deep links (`map.html?cat=shop`, `map.html#place-id`) |
 | `data/articles-*.js` | All article content: Chinese verbatim from the client documents, plus English translations |
 | `css/site.css` | Design system |
 | `js/site.js` | Header and footer, 中/EN switch, accessibility panel, article cards |

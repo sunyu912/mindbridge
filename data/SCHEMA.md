@@ -36,3 +36,24 @@ window.MB_ARTICLES.push({
 Chinese body text must be the source text **verbatim** (only fix obvious line-joining). Do not add facts.
 English is a faithful, natural, warm translation for an international audience of parents/educators — not word-for-word, but no added or removed facts. Use "autistic people / autistic children" (identity-first) and "autism" for 孤独症/自闭症.
 Do NOT include the "资料来源" heading or source lines inside body — put them in `sources`.
+
+## Map places (`data/map-places.js`)
+
+`window.MB_PLACES` is a list of places shown on `map.html`:
+
+```js
+{ id: "fuzhou-xingdian-xinyuan",        // unique, used in map.html#id
+  cat: "shop" | "work" | "edu",         // pin colour and filter
+  name: { zh, en }, city: { zh, en }, prov: { zh, en },
+  addr: "street address (Chinese)", lat: 26.08, lng: 119.28,   // WGS84, approximate
+  opened: "2025-04",                    // optional
+  desc: { zh, en },                     // one or two factual sentences
+  link: "official page to visit or enquire",   // optional
+  phone: "public shop or office number",       // optional, never a private number
+  src: { url, name },                   // REQUIRED: the public source this entry was checked against
+  status: "confirmed" | "unconfirmed" } // "unconfirmed" shows a "to re-check" label
+```
+
+`window.MB_CHANNELS` lists volunteer programmes and platform links (`kind`, `name`, `scope`, `desc`, `link`).
+Update `window.MB_MAP_CHECKED` (YYYY-MM) whenever the list is re-verified.
+Do not add anyone's personal name, photo or story to this file.

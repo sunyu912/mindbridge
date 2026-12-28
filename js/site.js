@@ -81,6 +81,7 @@
 
   var NAV = [
     { href: "knowledge.html", zh: "自闭症知识", en: "Understanding Autism" },
+    { href: "map.html", zh: "星光地图", en: "Map" },
     { href: "education.html", zh: "教育支持", en: "Education" },
     { href: "employment.html", zh: "就业与生活", en: "Work & Life" },
     { href: "volunteer.html", zh: "志愿者中心", en: "Volunteer" },
@@ -143,7 +144,7 @@
       bi({ zh: "一个由美国高中生发起的自闭症社群项目：可信科普、具体的志愿任务、资源导航，以及来源透明的创作者作品。", en: "An autism community project started by a U.S. high-school student: trustworthy information, concrete volunteer tasks, resource navigation and transparently sourced creator work." }) +
       "</p></div>" +
       col({ zh: "了解", en: "Learn" }, [["knowledge.html", { zh: "自闭症知识", en: "Understanding autism" }], ["education.html", { zh: "家长支持与教育", en: "Parents & education" }], ["employment.html", { zh: "就业与生活技能", en: "Work & life skills" }]]) +
-      col({ zh: "参与", en: "Take part" }, [["volunteer.html", { zh: "成为志愿者", en: "Volunteer" }], ["shop.html", { zh: "社群商店", en: "Community shop" }], ["partners.html", { zh: "合作伙伴", en: "Partners" }]]) +
+      col({ zh: "参与", en: "Take part" }, [["map.html", { zh: "星光地图", en: "Starlight Map" }], ["volunteer.html", { zh: "成为志愿者", en: "Volunteer" }], ["shop.html", { zh: "社群商店", en: "Community shop" }], ["partners.html", { zh: "合作伙伴", en: "Partners" }]]) +
       col({ zh: "项目", en: "Project" }, [["about.html", { zh: "关于项目", en: "About" }], ["about.html#faq", { zh: "常见问题", en: "FAQ" }], ["about.html#safety", { zh: "隐私与安全", en: "Privacy & safety" }], ["about.html#sources", { zh: "资料来源与更新", en: "Sources & updates" }]]) +
       "</div>" +
       '<div class="crisis">' + icon("phone") + "<div>" +
@@ -266,6 +267,27 @@
       if (el.dataset.limit) list = list.slice(0, +el.dataset.limit);
       var fn = el.dataset.view === "row" ? row : el.dataset.view === "feature" ? feature : card;
       el.innerHTML = list.map(fn).join("");
+    });
+
+    // map teasers: <div data-map-strip="shop|work|edu"> and <div data-map-teaser>
+    var places = window.MB_PLACES || [];
+    var nCat = function (c) { return places.filter(function (p) { return p.cat === c; }).length; };
+    var STRIP = {
+      shop: { zh: "想去线下支持？星光地图收录了全国支持自闭症青年就业的公益门店。", en: "Want to support in person? The Starlight Map lists shops across China that employ autistic young adults.", cta: { zh: "在地图上找门店", en: "Find shops on the map" } },
+      work: { zh: "星光地图收录了雇用自闭症员工的企业，以及提供职业训练和支持性就业的机构。", en: "The Starlight Map lists employers that hire autistic staff, plus vocational training and supported-employment organisations.", cta: { zh: "在地图上找就业机会", en: "Find employment on the map" } },
+      edu: { zh: "星光地图收录了各地公办与非营利的教育、早期干预和家长互助机构。", en: "The Starlight Map lists public and non-profit schools, early-intervention centres and parent organisations.", cta: { zh: "在地图上找教育支持", en: "Find education support on the map" } }
+    };
+    document.querySelectorAll("[data-map-strip]").forEach(function (el) {
+      var k = el.dataset.mapStrip, s = STRIP[k]; if (!s) return;
+      el.className = "note-box reveal";
+      el.innerHTML = icon("map") + '<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;flex:1"><p style="margin:0;flex:1 1 320px">' + bi(s) +
+        '</p><a class="btn btn-terra" href="map.html?cat=' + k + '#explore">' + bi(s.cta) + "</a></div>";
+    });
+    document.querySelectorAll("[data-map-teaser]").forEach(function (el) {
+      var rows = [["shop", "store", { zh: "公益门店", en: "Shops to buy from" }, "#d9731a"], ["work", "briefcase", { zh: "包容就业", en: "Inclusive employment" }, "#2f6fd6"], ["edu", "school", { zh: "教育支持", en: "Education support" }, "#3f8f4a"]];
+      el.innerHTML = rows.map(function (r) {
+        return '<a href="map.html?cat=' + r[0] + '#explore" style="--cc:' + r[3] + '">' + icon(r[1]) + "<b>" + (places.length ? nCat(r[0]) : "") + "</b><span>" + bi(r[2]) + "</span></a>";
+      }).join("");
     });
 
     reveal();
