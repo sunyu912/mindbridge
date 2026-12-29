@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地点详情 · 星光地图 · MindBridge</title>
+<meta name="mb-title-zh" content="地点详情 · 星光地图 · MindBridge">
+<meta name="mb-title-en" content="Place · Starlight Map · MindBridge">
+<meta name="description" content="星光地图上的一个地点：地址、能买到什么、如何支持，以及公开来源。A place on the Starlight Map: address, what to buy, how to support it and the public source.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/site.css?v=6">
+<script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
+<style>
+  .pl-hero { padding: clamp(36px, 5vw, 64px) 0 clamp(20px, 3vw, 32px); }
+  .pl-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); margin: 14px 0 10px; max-width: 24ch; }
+  html[data-lang="zh"] .pl-hero h1 { max-width: none; }
+  .pl-kind { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: .86rem; letter-spacing: .04em; color: var(--cc); }
+  .pl-kind svg { width: 18px; height: 18px; }
+  .pl-where { color: var(--ink-3); margin: 0 0 14px; }
+  .pl-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (max-width: 900px) { .pl-grid { grid-template-columns: 1fr; } }
+  .facts { margin: 0; display: grid; }
+  .facts > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 6px 18px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .facts > div:first-child { border-top: 0; padding-top: 0; }
+  .facts dt { color: var(--ink-3); font-size: .9em; }
+  .facts dd { margin: 0; color: var(--ink); }
+  .facts dd small { display: block; color: var(--ink-3); margin-top: 3px; }
+  @media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 2px; } }
+  .pl-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pl-acts a { display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .92rem; text-decoration: none; border: 1.5px solid var(--line); color: var(--ink); background: var(--card); }
+  .pl-acts a:hover { border-color: var(--ink); }
+  .pl-acts a.main { background: var(--cc); border-color: var(--cc); color: #fff; }
+  .pl-acts svg { width: 16px; height: 16px; }
+  .pl-soc { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-3); }
+  #pmap { height: 320px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); z-index: 0; }
+  .pl-note { font-size: .84rem; color: var(--ink-3); margin: 10px 2px 0; }
+  .pl-src { font-size: .9rem; color: var(--ink-2); }
+  .pl-src a { word-break: break-word; }
+  .near { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .near a { display: grid; grid-template-columns: 10px 1fr; gap: 12px; padding: 18px 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .near a:hover { border-color: var(--ink); }
+  .near i { width: 10px; height: 10px; border-radius: 50%; margin-top: .55em; background: var(--cc); }
+  .near strong { display: block; line-height: 1.45; }
+  .near em { font-style: normal; font-size: .84em; color: var(--ink-3); }
+  .qr-box { display: flex; gap: 18px; align-items: center; }
+  .qr-box .qr { width: 104px; height: 104px; flex-shrink: 0; background: #fff; padding: 6px; border-radius: 10px; border: 1px solid var(--line); }
+  .qr-box .qr svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main"><div id="place"></div></main>
+<footer id="site-footer"></footer>
+<script src="js/site.js?v=6"></script>
+<script src="js/vendor/leaflet/leaflet.js"></script>
+<script src="js/vendor/qrcode/qrcode.js"></script>
+<script src="data/site-config.js?v=1"></script>
+<script src="data/map-places.js?v=2"></script>
+<script src="js/basemap.js?v=1"></script>
+<script src="js/place.js?v=2"></script>
+</body>
+</html>

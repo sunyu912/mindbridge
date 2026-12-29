@@ -18,6 +18,12 @@ python3 -m http.server 8765
 | `map.html` | Starlight Map: clickable map of inclusive shops, employers and education support (Leaflet + OpenStreetMap tiles, both vendored under `js/vendor/`) |
 | `data/map-places.js` | Map places and volunteer channels. Every place carries a public source URL |
 | `js/map.js` | Map page behaviour: filters, list, popups, deep links (`map.html?cat=shop`, `map.html#place-id`) |
+| `place.html` + `js/place.js` | One page per map place (`place.html?id=<place-id>`): what to buy, how to support, mini map, QR code, source |
+| `suggest.html` | Form for suggesting a place or correcting a listing. Sends only when `formEndpoint` or `formUrl` is set in `data/site-config.js` |
+| `impact.html` + `data/impact.js` | Targets against progress. Counts come from the map data; logged figures (maps handed out, etc.) are entered in `data/impact.js` and show as "not yet counted" while `null` |
+| `print-map.html` + `data/fujian-outline.js` | Printable A4 hand-drawn-style map of Fujian with a QR code per shop |
+| `data/site-config.js` | Site settings: public URL (for QR codes), 天地图 basemap key, form endpoint |
+| `js/basemap.js` | Shared Leaflet basemap and pin helpers (天地图 when a key is set, else OpenStreetMap) |
 | `data/articles-*.js` | All article content: Chinese verbatim from the client documents, plus English translations |
 | `css/site.css` | Design system |
 | `js/site.js` | Header and footer, 中/EN switch, accessibility panel, article cards |

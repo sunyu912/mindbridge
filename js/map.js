@@ -8,11 +8,7 @@
   var CHANNELS = window.MB_CHANNELS || [];
   var $ = function (id) { return document.getElementById(id); };
 
-  var CATS = {
-    shop: { icon: "store", zh: "公益门店", en: "Shops" },
-    work: { icon: "briefcase", zh: "包容就业", en: "Employment" },
-    edu: { icon: "school", zh: "教育支持", en: "Education" }
-  };
+  var CATS = MB.CATS;
   var state = { cat: "all", region: "", q: "", sel: null };
   var qs = new URLSearchParams(location.search);
   if (CATS[qs.get("cat")]) state.cat = qs.get("cat");
@@ -65,30 +61,23 @@
   function popup(p) {
     var c = CATS[p.cat], kw = encodeURIComponent(p.name.zh);
     var main = p.link ? ext(p.link, icon("link") + bi(p.cat === "shop" ? { zh: "了解与购买", en: "Visit & buy" } : p.cat === "work" ? { zh: "官方咨询入口", en: "Official contact" } : { zh: "机构官网", en: "Official site" }), "main") : "";
-    var nav = '<span lang="zh-CN">' + ext("https://uri.amap.com/search?keyword=" + kw + "&city=" + encodeURIComponent(p.city.zh), icon("map") + "导航") + "</span>" +
-      '<span lang="en">' + ext("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name.zh + " " + p.city.zh), icon("map") + "Directions") + "</span>";
-    var social = ext("https://www.xiaohongshu.com/search_result?keyword=" + kw, bi({ zh: "小红书", en: "Xiaohongshu" })) +
-      ext("https://www.douyin.com/search/" + kw, bi({ zh: "抖音", en: "Douyin" }));
+    var nav = MB.navLinks(p);
+    var more = '<a class="more" href="place.html?id=' + encodeURIComponent(p.id) + '">' + bi(p.cat === "shop" ? { zh: "详情：能买到什么 →", en: "Details: what to buy →" } : { zh: "查看详情 →", en: "Full details →" }) + "</a>";
     return '<div class="pop" data-cat="' + p.cat + '">' +
       '<span class="k">' + icon(c.icon) + bi(c) + "</span>" +
-      (p.status === "unconfirmed" ? '<span class="wait">' + bi({ zh: "待复核", en: "To re-check" }) + "</span>" : "") +
+      (p.status === "unconfirmed" ? '<span class="wait-tag" style="margin-left:8px">' + bi({ zh: "待复核", en: "To re-check" }) + "</span>" : "") +
       "<h3>" + bi(p.name) + "</h3>" +
       '<p class="where">' + bi(p.city) + (p.addr ? " · " + esc(p.addr) : "") + (p.opened ? " · " + bi({ zh: p.opened + " 开业", en: "opened " + p.opened }) : "") + "</p>" +
       "<p>" + bi(p.desc) + "</p>" +
       (p.phone ? '<p class="where">' + icon("phone", "ph") + " " + ext("tel:" + p.phone.replace(/[^\d+]/g, ""), esc(p.phone)) + "</p>" : "") +
-      '<div class="acts">' + main + nav + social + "</div>" +
+      '<div class="acts">' + main + nav + "</div>" + MB.social(p.name.zh) + more +
       '<p class="src">' + bi({ zh: "来源：", en: "Source: " }) + (p.src && p.src.url ? ext(p.src.url, esc(p.src.name || p.src.url)) : "") + "</p></div>";
   }
 
   /* ---------- map ---------- */
   var calm = function () { return document.documentElement.dataset.calm === "on" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); };
   var map = L.map("map", { scrollWheelZoom: false, minZoom: 3, maxZoom: 18, worldCopyJump: true }).setView([32.5, 112], 4);
-  map.attributionControl.setPrefix(false);
-  // OpenStreetMap standard tiles: no API key. If they fail to load, pins and the list still work.
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-  }).addTo(map);
+  MB.basemap(map); // 天地图 when a key is configured, else OpenStreetMap; pins and the list work either way
   // wheel zoom only after the visitor clicks into the map, so the page still scrolls past it
   map.on("click focus", function () { map.scrollWheelZoom.enable(); });
   map.on("mouseout blur", function () { map.scrollWheelZoom.disable(); });
@@ -101,7 +90,7 @@
   PLACES.forEach(function (p) {
     var m = L.marker([p.lat, p.lng], {
       title: p.name.zh, alt: p.name.zh + " " + p.name.en, keyboard: true,
-      icon: L.divIcon({ html: '<div class="pin ' + p.cat + '">' + icon(CATS[p.cat].icon) + "</div>", className: "", iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] })
+      icon: MB.pin(p.cat)
     });
     m.bindPopup(function () { return popup(p); }, { maxWidth: 340, autoPanPadding: [24, 24] });
     m.on("popupopen", function () { mark(p.id, false); });
@@ -160,7 +149,7 @@
     "org-volunteer": { zh: "机构志愿者", en: "Volunteer with an organisation" }, "platform-search": { zh: "社交平台搜索", en: "Search on social media" },
     event: { zh: "年度活动", en: "Annual event" }
   };
-  if ($("chan")) $("chan").innerHTML = CHANNELS.map(function (c) {
+  if ($("chan")) $("chan").innerHTML = CHANNELS.filter(function (c) { return c.kind !== "platform-search"; }).map(function (c) {
     return '<a class="reveal" href="' + esc(c.link) + '" target="_blank" rel="noopener"><small>' + bi(KIND[c.kind] || KIND.programme) + " · " + bi(c.scope) + "</small><strong>" +
       bi(c.name) + ' ↗</strong><span class="d">' + bi(c.desc) + "</span></a>";
   }).join("");

@@ -97,6 +97,8 @@
       if (id[0] === "k" || id[0] === "n") return "knowledge.html";
       if (id[0] === "p") return "education.html";
     }
+    if (p === "place.html" || p === "suggest.html" || p === "print-map.html") return "map.html";
+    if (p === "impact.html") return "about.html";
     return p;
   }
 
@@ -144,8 +146,8 @@
       bi({ zh: "一个由美国高中生发起的自闭症社群项目：可信科普、具体的志愿任务、资源导航，以及来源透明的创作者作品。", en: "An autism community project started by a U.S. high-school student: trustworthy information, concrete volunteer tasks, resource navigation and transparently sourced creator work." }) +
       "</p></div>" +
       col({ zh: "了解", en: "Learn" }, [["knowledge.html", { zh: "自闭症知识", en: "Understanding autism" }], ["education.html", { zh: "家长支持与教育", en: "Parents & education" }], ["employment.html", { zh: "就业与生活技能", en: "Work & life skills" }]]) +
-      col({ zh: "参与", en: "Take part" }, [["map.html", { zh: "星光地图", en: "Starlight Map" }], ["volunteer.html", { zh: "成为志愿者", en: "Volunteer" }], ["shop.html", { zh: "社群商店", en: "Community shop" }], ["partners.html", { zh: "合作伙伴", en: "Partners" }]]) +
-      col({ zh: "项目", en: "Project" }, [["about.html", { zh: "关于项目", en: "About" }], ["about.html#faq", { zh: "常见问题", en: "FAQ" }], ["about.html#safety", { zh: "隐私与安全", en: "Privacy & safety" }], ["about.html#sources", { zh: "资料来源与更新", en: "Sources & updates" }]]) +
+      col({ zh: "参与", en: "Take part" }, [["map.html", { zh: "星光地图", en: "Starlight Map" }], ["suggest.html", { zh: "推荐一个地点", en: "Suggest a place" }], ["print-map.html", { zh: "打印手绘地图", en: "Printable map" }], ["volunteer.html", { zh: "成为志愿者", en: "Volunteer" }], ["shop.html", { zh: "社群商店", en: "Community shop" }], ["partners.html", { zh: "合作伙伴", en: "Partners" }]]) +
+      col({ zh: "项目", en: "Project" }, [["about.html", { zh: "关于项目", en: "About" }], ["impact.html", { zh: "影响与进展", en: "Impact & progress" }], ["about.html#faq", { zh: "常见问题", en: "FAQ" }], ["about.html#safety", { zh: "隐私与安全", en: "Privacy & safety" }], ["about.html#sources", { zh: "资料来源与更新", en: "Sources & updates" }]]) +
       "</div>" +
       '<div class="crisis">' + icon("phone") + "<div>" +
       bi({ zh: "本站不提供危机干预。如果你或他人面临立即危险，请拨打 911。在美国，如出现自杀或严重情绪危机，可拨打或短信联系 988 Suicide and Crisis Lifeline。其他国家或地区请联系当地紧急服务或危机热线。", en: "This site does not provide crisis support. If you or someone else is in immediate danger, call 911. In the U.S., call or text 988 (Suicide and Crisis Lifeline) for suicidal thoughts or a severe emotional crisis. Elsewhere, contact local emergency services or a crisis line." }, "p") +
@@ -188,6 +190,35 @@
     return '<a class="feature reveal" href="article.html?id=' + a.id + '"><div class="thumb"><img src="' + a.img + '" alt="" loading="lazy"></div><div class="body">' +
       '<span class="chip ' + (a.series === "parents" ? "terra" : "") + '">' + bi(a.tag) + "</span><h3>" + bi(a.title) + "</h3><p>" + bi(a.dek || a.summary) + '</p><span class="link-arrow">' +
       bi({ zh: "阅读全文", en: "Read the article" }) + "</span></div></a>";
+  }
+
+  /* ---------- social platforms ---------- */
+  var PLATFORMS = [
+    { k: "xhs", zh: "小红书", en: "Xiaohongshu", url: function (q) { return "https://www.xiaohongshu.com/search_result?keyword=" + encodeURIComponent(q); } },
+    { k: "dy", zh: "抖音", en: "Douyin", url: function (q) { return "https://www.douyin.com/search/" + encodeURIComponent(q); } },
+    { k: "ks", zh: "快手", en: "Kuaishou", url: function (q) { return "https://www.kuaishou.com/search/video?searchKey=" + encodeURIComponent(q); } }
+  ];
+  var TAGS = ["自闭症志愿者", "星星的孩子", "关爱自闭症儿童", "公益咖啡店", "心智障碍就业", "义工联盟"];
+  // three brand-coloured pills that search one keyword on each platform
+  function social(q) {
+    return '<span class="soc">' + PLATFORMS.map(function (p) {
+      return '<a data-p="' + p.k + '" href="' + esc(p.url(q)) + '" target="_blank" rel="noopener">' + bi(p) + "</a>";
+    }).join("") + "</span>";
+  }
+
+  /* ---------- star map ---------- */
+  function constellation(places) {
+    var W = 640, H = 470, x = function (lng) { return (lng - 84) / (131 - 84) * W; }, y = function (lat) { return (49 - lat) / (49 - 19) * H; };
+    var col = { shop: "#ffb35c", work: "#7fb2ff", edu: "#8fdc9a" }, seen = {}, dots = "", glow = "";
+    places.forEach(function (p, i) {
+      if (!isFinite(p.lat)) return;
+      var key = p.city.zh, n = seen[key] = (seen[key] || 0) + 1, a = n * 2.4, r = n === 1 ? 0 : 6 + n * 2;  // fan out places sharing a city
+      var cx = (x(p.lng) + Math.cos(a) * r).toFixed(1), cy = (y(p.lat) + Math.sin(a) * r).toFixed(1);
+      glow += '<circle cx="' + cx + '" cy="' + cy + '" r="12" fill="' + col[p.cat] + '" opacity=".14"/>';
+      dots += '<circle class="tw" style="animation-delay:' + (i % 7) * .4 + 's" cx="' + cx + '" cy="' + cy + '" r="3.6" fill="' + col[p.cat] + '"/>';
+    });
+    var sky = ""; for (var i = 0; i < 70; i++) sky += '<circle cx="' + ((i * 97) % W) + '" cy="' + ((i * 61 + (i % 5) * 37) % H) + '" r=".8" fill="#fff" opacity="' + (.12 + (i % 4) * .07) + '"/>';
+    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + places.length + ' places"><rect width="' + W + '" height="' + H + '" rx="24" fill="#14254a"/>' + sky + glow + dots + "</svg>";
   }
 
   /* ---------- reveal ---------- */
@@ -284,9 +315,20 @@
         '</p><a class="btn btn-terra" href="map.html?cat=' + k + '#explore">' + bi(s.cta) + "</a></div>";
     });
     document.querySelectorAll("[data-map-teaser]").forEach(function (el) {
-      var rows = [["shop", "store", { zh: "公益门店", en: "Shops to buy from" }, "#d9731a"], ["work", "briefcase", { zh: "包容就业", en: "Inclusive employment" }, "#2f6fd6"], ["edu", "school", { zh: "教育支持", en: "Education support" }, "#3f8f4a"]];
+      var rows = [["shop", "store", { zh: "公益门店", en: "Shops" }, "#d9731a"], ["work", "briefcase", { zh: "包容就业", en: "Employment" }, "#2f6fd6"], ["edu", "school", { zh: "教育支持", en: "Education" }, "#3f8f4a"]];
       el.innerHTML = rows.map(function (r) {
-        return '<a href="map.html?cat=' + r[0] + '#explore" style="--cc:' + r[3] + '">' + icon(r[1]) + "<b>" + (places.length ? nCat(r[0]) : "") + "</b><span>" + bi(r[2]) + "</span></a>";
+        return '<a href="map.html?cat=' + r[0] + '#explore" style="--cc:' + r[3] + '"><b>' + (places.length ? nCat(r[0]) : "") + "</b><span>" + bi(r[2]) + "</span></a>";
+      }).join("");
+    });
+
+    // star map: every place as a dot, <div data-constellation></div>
+    document.querySelectorAll("[data-constellation]").forEach(function (el) { el.innerHTML = constellation(places); });
+    // social platforms: <div data-social-tiles></div>
+    document.querySelectorAll("[data-social-tiles]").forEach(function (el) {
+      el.className = "soc-tiles";
+      el.innerHTML = PLATFORMS.map(function (p) {
+        return '<div class="soc-tile reveal" data-p="' + p.k + '"><div class="soc-top"><span class="soc-logo">' + p.zh.charAt(0) + "</span><b>" + bi(p) + '</b></div><div class="soc-tags">' +
+          TAGS.map(function (t) { return '<a href="' + esc(p.url(t)) + '" target="_blank" rel="noopener">#' + t + "</a>"; }).join("") + "</div></div>";
       }).join("");
     });
 
@@ -294,6 +336,6 @@
     if (doc.dataset.calm === "on") document.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); });
   }
 
-  window.MB = { bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
+  window.MB = { social: social, bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

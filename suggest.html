@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推荐地点或更正信息 · 星光地图 · MindBridge</title>
+<meta name="mb-title-zh" content="推荐地点或更正信息 · 星光地图 · MindBridge">
+<meta name="mb-title-en" content="Suggest or correct a place · Starlight Map · MindBridge">
+<meta name="description" content="向星光地图推荐一家公益门店、包容就业的企业或教育支持机构，或更正已有信息。Suggest a shop, employer or education organisation for the Starlight Map, or correct a listing.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/site.css?v=6">
+<script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
+<style>
+  .sg-hero { padding: clamp(40px, 6vw, 72px) 0 clamp(20px, 3vw, 36px); }
+  .sg-hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 16px 0 14px; }
+  .sg-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .row-2 { grid-template-columns: 1fr; } }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  legend { font-weight: 600; font-size: .92rem; padding: 0; margin-bottom: 10px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); cursor: pointer; font-size: .95rem; }
+  .opt:has(input:checked) { border-color: var(--indigo); background: var(--indigo-soft); }
+  .opt input { margin-top: .3em; accent-color: var(--indigo); }
+  .req { color: var(--terra); }
+  .opt-tag { font-weight: 400; color: var(--ink-3); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sg-err { color: var(--terra); font-weight: 600; font-size: .92rem; margin: 0; }
+  .sg-out { white-space: pre-wrap; font: inherit; font-size: .92rem; line-height: 1.7; background: var(--paper-2); border: 1px dashed var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; max-height: 320px; overflow: auto; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 14px; color: var(--ink-2); font-size: .95rem; }
+  .steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--indigo-soft); color: var(--indigo); font: 600 1rem/1 var(--serif-en); }
+  .side { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; }
+  .side h3 { font-size: 1.1rem; margin-bottom: 12px; }
+  .side p { font-size: .92rem; color: var(--ink-2); }
+  .side p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="sg-hero">
+    <div class="wrap" style="max-width:60em;margin-inline:auto">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="map.html"><span lang="zh-CN">星光地图</span><span lang="en">Starlight Map</span></a><span aria-hidden="true">/</span><span><span lang="zh-CN">推荐或更正</span><span lang="en">Suggest or correct</span></span></nav>
+      <h1><span lang="zh-CN">帮地图多亮起一颗星</span><span lang="en">Help one more star light up on the map</span></h1>
+      <p class="lede"><span lang="zh-CN">推荐新地点，或告诉我们哪里搬了、关了、写错了。两分钟。</span><span lang="en">Suggest a place, or tell us what moved, closed or is wrong. Two minutes.</span></p>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap split wide-left">
+      <div class="sg-card">
+        <form class="form" id="sgForm" novalidate>
+          <fieldset>
+            <legend><span lang="zh-CN">你想告诉我们什么？</span><span lang="en">What would you like to tell us?</span> <span class="req" aria-hidden="true">*</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="kind" value="new" required checked><span><span lang="zh-CN">推荐一个新地点</span><span lang="en">Suggest a new place</span></span></label>
+              <label class="opt"><input type="radio" name="kind" value="fix"><span><span lang="zh-CN">更正已有信息</span><span lang="en">Correct a listing</span></span></label>
+              <label class="opt"><input type="radio" name="kind" value="closed"><span><span lang="zh-CN">这里已停业或搬迁</span><span lang="en">It has closed or moved</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span lang="zh-CN">类别</span><span lang="en">Category</span> <span class="req" aria-hidden="true">*</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="cat" value="shop" required><span><span lang="zh-CN">公益门店（可以去消费）</span><span lang="en">Shop (you can buy there)</span></span></label>
+              <label class="opt"><input type="radio" name="cat" value="work"><span><span lang="zh-CN">包容就业（雇用或培训）</span><span lang="en">Employment (hiring or training)</span></span></label>
+              <label class="opt"><input type="radio" name="cat" value="edu"><span><span lang="zh-CN">教育与家庭支持</span><span lang="en">Education &amp; family support</span></span></label>
+            </div>
+          </fieldset>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="sName"><span lang="zh-CN">名称</span><span lang="en">Name of the place</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="sName" name="name" type="text" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="sCity"><span lang="zh-CN">城市</span><span lang="en">City</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="sCity" name="city" type="text" required maxlength="40" data-ph-zh="例如：福州" data-ph-en="e.g. Fuzhou">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sAddr"><span lang="zh-CN">地址</span><span lang="en">Address</span> <span class="opt-tag"><span lang="zh-CN">（选填）</span><span lang="en">(optional)</span></span></label>
+            <input id="sAddr" name="address" type="text" maxlength="120">
+          </div>
+
+          <div class="field">
+            <label for="sLink"><span lang="zh-CN">一个可以核实的公开链接</span><span lang="en">One public link we can verify</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="sLink" name="link" type="url" required maxlength="400" placeholder="https://">
+            <span class="hint"><span lang="zh-CN">官网、政府网站、媒体报道或公众号文章</span><span lang="en">Official site, government page, news report or public-account article</span></span>
+          </div>
+
+          <div class="field">
+            <label for="sNote"><span lang="zh-CN">补充说明</span><span lang="en">Anything else</span> <span class="opt-tag"><span lang="zh-CN">（选填）</span><span lang="en">(optional)</span></span></label>
+            <textarea id="sNote" name="note" maxlength="800" data-ph-zh="它做什么、卖什么；或者哪条信息需要更正。" data-ph-en="What it does or sells — or which detail needs correcting."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="sContact"><span lang="zh-CN">联系邮箱</span><span lang="en">Your email</span> <span class="opt-tag"><span lang="zh-CN">（选填，仅用于向你核实）</span><span lang="en">(optional — only to check details with you)</span></span></label>
+            <input id="sContact" name="contact" type="email" autocomplete="email" maxlength="120">
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="note-box" style="padding:16px 18px;font-size:.9rem"><span data-icon="lock"></span>
+            <p><span lang="zh-CN">请不要填写任何自闭症人士的姓名、照片、诊断或个人故事，也不要填写他人的私人电话。</span><span lang="en">Please don't include any autistic person's name, photo, diagnosis or personal story, or anyone's private phone number.</span></p>
+          </div>
+
+          <p class="sg-err" id="sgErr" role="alert" hidden><span lang="zh-CN">请选择类别，并填写名称、城市和一个以 http 开头的有效链接。</span><span lang="en">Please choose a category and add the name, the city and a valid link starting with http.</span></p>
+
+          <div class="btn-row"><button class="btn btn-terra" type="submit" id="sgBtn"><span lang="zh-CN">提交</span><span lang="en">Send</span></button></div>
+        </form>
+
+        <div id="sgDone" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      </div>
+
+      <aside class="sticky-col" style="display:grid;gap:18px">
+        <div class="side">
+          <h3><span lang="zh-CN">提交之后</span><span lang="en">What happens next</span></h3>
+          <ol class="steps">
+            <li><span><span lang="zh-CN">志愿者核对链接</span><span lang="en">A volunteer checks the link</span></span></li>
+            <li><span><span lang="zh-CN">符合<a href="map.html#add">标准</a>就上地图</span><span lang="en">If it meets the <a href="map.html#add">standards</a>, it goes on the map</span></span></li>
+            <li><span><span lang="zh-CN">无法确认的标“待复核”</span><span lang="en">Unconfirmed ones are marked "to re-check"</span></span></li>
+          </ol>
+        </div>
+        <div class="side">
+          <h3><span lang="zh-CN">隐私</span><span lang="en">Privacy</span></h3>
+          <p><span lang="zh-CN">只用于核实地图。邮箱选填、不公开；未满 13 岁请勿填写。</span><span lang="en">Only to verify the map. Email is optional and never published; under 13, leave it blank.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/site.js?v=6"></script>
+<script src="data/site-config.js?v=1"></script>
+<script src="data/map-places.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+  var MB = window.MB, bi = MB.bi, esc = MB.esc, cfg = window.MB_CONFIG || {};
+  var form = document.getElementById("sgForm"), err = document.getElementById("sgErr"), done = document.getElementById("sgDone"), btn = document.getElementById("sgBtn");
+  var KIND = { "new": "推荐新地点 / New place", fix: "更正信息 / Correction", closed: "停业或搬迁 / Closed or moved" };
+  var CAT = { shop: "公益门店 / Shop", work: "包容就业 / Employment", edu: "教育支持 / Education" };
+
+  // arriving from a place page: place.html → suggest.html?place=<id>
+  var pid = new URLSearchParams(location.search).get("place");
+  var place = (window.MB_PLACES || []).filter(function (p) { return p.id === pid; })[0];
+  if (place) {
+    form.elements.kind.value = "fix";
+    form.elements.cat.value = place.cat;
+    form.elements.name.value = place.name.zh;
+    form.elements.city.value = place.city.zh;
+    form.elements.address.value = place.addr || "";
+  }
+
+  function data() {
+    var f = form.elements;
+    return { kind: f.kind.value, category: f.cat.value, name: f.name.value.trim(), city: f.city.value.trim(), address: f.address.value.trim(),
+      link: f.link.value.trim(), note: f.note.value.trim(), contact: f.contact.value.trim(), place_id: place ? place.id : "", page_language: MB.lang() };
+  }
+  function text(d) {
+    return ["【星光地图线索 / Starlight Map tip】", "类型 Type: " + KIND[d.kind], "类别 Category: " + CAT[d.category], "名称 Name: " + d.name, "城市 City: " + d.city,
+      d.address ? "地址 Address: " + d.address : "", "来源链接 Source: " + d.link, d.note ? "说明 Note: " + d.note : "", d.place_id ? "地图编号 Map id: " + d.place_id : "",
+      d.contact ? "联系 Contact: " + d.contact : ""].filter(Boolean).join("\n");
+  }
+  function show(html) { form.hidden = true; done.hidden = false; done.innerHTML = html; done.focus(); done.scrollIntoView({ block: "nearest" }); }
+  var again = '<p class="mt-2"><a class="btn btn-ghost" href="suggest.html">' + bi({ zh: "再提交一条", en: "Send another" }) + '</a> <a class="btn btn-ghost" href="map.html">' + bi({ zh: "回到地图", en: "Back to the map" }) + "</a></p>";
+
+  function copyBlock(d, lead, extra) {
+    show("<h2 style=\"font-size:1.5rem\">" + bi(lead.h) + "</h2><p class=\"mt-1\">" + bi(lead.p) + '</p><pre class="sg-out" id="sgText">' + esc(text(d)) + "</pre>" +
+      '<div class="btn-row"><button class="btn btn-terra" type="button" id="sgCopy">' + bi({ zh: "复制这段文字", en: "Copy this text" }) + "</button>" + (extra || "") + "</div>" + again);
+    document.getElementById("sgCopy").addEventListener("click", function () {
+      var b = this, t = document.getElementById("sgText").textContent;
+      var ok = function () { b.innerHTML = bi({ zh: "已复制", en: "Copied" }); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(document.getElementById("sgText")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); ok(); } catch (e) {} }
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = data();
+    if (!form.checkValidity() || !/^https?:\/\/\S+\.\S+/i.test(d.link)) {
+      err.hidden = false;
+      var bad = form.querySelector(":invalid") || form.elements.link; if (bad && bad.focus) bad.focus();
+      return;
+    }
+    err.hidden = true;
+    if (form.elements.website.value) { show("<p>" + bi({ zh: "谢谢。", en: "Thank you." }) + "</p>"); return; } // spam trap: pretend, send nothing
+
+    if (cfg.formEndpoint) {
+      btn.disabled = true;
+      fetch(cfg.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .then(function () {
+          show('<h2 style="font-size:1.5rem">' + bi({ zh: "收到了，谢谢你", en: "Received — thank you" }) + '</h2><p class="mt-1">' +
+            bi({ zh: "志愿者会核对你提供的链接。核实后，这个地点会出现在星光地图上。", en: "A volunteer will check the link you gave. Once verified, the place will appear on the Starlight Map." }) + "</p>" + again);
+        })
+        .catch(function () {
+          btn.disabled = false;
+          copyBlock(d, { h: { zh: "没有发送成功", en: "That didn't go through" }, p: { zh: "网络或服务暂时出了问题，你填写的内容没有丢。可以复制下面的文字稍后再试。", en: "The network or the service had a problem. Nothing you typed is lost — copy the text below and try again later." } });
+        });
+    } else if (cfg.formUrl) {
+      copyBlock(d, { h: { zh: "还差一步", en: "One more step" }, p: { zh: "请复制下面的文字，然后打开提交表单粘贴进去。", en: "Copy the text below, then open the submission form and paste it in." } },
+        '<a class="btn" href="' + esc(cfg.formUrl) + '" target="_blank" rel="noopener">' + bi({ zh: "打开提交表单", en: "Open the submission form" }) + "</a>");
+    } else {
+      copyBlock(d, { h: { zh: "线上提交即将开放", en: "Online submission is opening soon" }, p: { zh: "这段内容还没有被发送或保存。请先复制保存；线上提交开放后，可以直接粘贴提交。", en: "This has not been sent or saved anywhere yet. Please copy and keep it; once online submission opens you can paste it straight in." } });
+    }
+  });
+})();
+</script>
+</body>
+</html>

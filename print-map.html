@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>福建手绘星光地图（可打印）· MindBridge</title>
+<meta name="mb-title-zh" content="福建手绘星光地图（可打印）· MindBridge">
+<meta name="mb-title-en" content="Hand-drawn Fujian Starlight Map (printable) · MindBridge">
+<meta name="description" content="一张可以打印的福建手绘地图：支持自闭症青年就业的公益门店，每家店一个二维码。A printable hand-drawn map of Fujian shops that employ autistic young adults, with a QR code for each.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="css/site.css?v=6">
+<script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
+<style>
+  .pm-hero { padding: clamp(40px, 6vw, 72px) 0 clamp(20px, 3vw, 32px); }
+  .pm-hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 16px 0 14px; }
+  .sheet-scroll { overflow-x: auto; padding: 6px 0 28px; }
+  /* The sheet is always "paper": fixed light colours, sized in millimetres for A4 landscape. */
+  .sheet { --hand: "Ma Shan Zheng", "KaiTi", "STKaiti", "楷体", "Caveat Brush", cursive; --pen: #3b2f2a;
+    width: 277mm; height: 190mm; margin: 0 auto; background: #fbf6ea; color: var(--pen); border-radius: 6px; box-shadow: 0 10px 40px rgba(29,36,51,.18);
+    display: grid; grid-template-columns: 148mm 1fr; grid-template-rows: minmax(0, 1fr); gap: 5mm; padding: 6mm 7mm; box-sizing: border-box; position: relative; overflow: hidden; font-family: "Noto Sans SC", "Inter", sans-serif; }
+  .sheet svg.fj { width: 100%; height: 100%; display: block; }
+  .sheet > div { min-height: 0; min-width: 0; }
+  .sheet .col { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2.5mm; }
+  .sheet .ttl { display: grid; grid-template-columns: 1fr 24mm; gap: 4mm; align-items: center; border-bottom: .5mm solid var(--pen); padding-bottom: 3mm; }
+  .sheet h2 { font: 400 9.5mm/1.05 var(--hand); color: var(--pen); margin: 0; letter-spacing: .02em; }
+  .sheet .ttl p { margin: 1.5mm 0 0; font-size: 2.9mm; line-height: 1.45; color: #5b4d45; }
+  .sheet .ttl .en { font: 500 3.6mm/1.2 "Caveat Brush", cursive; color: #b4532a; letter-spacing: .04em; margin-top: 1mm; }
+  .sheet .bigqr { text-align: center; font-size: 2.3mm; line-height: 1.3; color: #5b4d45; }
+  .sheet .bigqr svg, .sheet .row .q svg { width: 100%; height: auto; display: block; background: #fff; }
+  .sheet .rows { display: grid; grid-template-rows: repeat(var(--n, 11), minmax(0, 1fr)); min-height: 0; overflow: hidden; }
+  .sheet .row { display: grid; grid-template-columns: 6.6mm 1fr auto; gap: 2.4mm; align-items: center; min-height: 0; }
+  .sheet .row .no { width: 6.6mm; height: 6.6mm; border-radius: 50%; background: #d9731a; color: #fff; display: grid; place-items: center; font: 700 3.4mm/1 "Inter", sans-serif; }
+  .sheet .row b { display: block; font: 700 3.1mm/1.25 "Noto Sans SC", sans-serif; }
+  .sheet .row b small { font: 600 2.4mm/1 "Noto Sans SC", sans-serif; color: #b4532a; margin-left: 1mm; }
+  .sheet .row span { display: block; font-size: 2.3mm; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5b4d45; }
+  .sheet .row .q { height: calc(100% - 1.2mm); max-height: 13mm; aspect-ratio: 1; padding: .5mm; background: #fff; box-sizing: border-box; }
+  .sheet .row .q svg { width: 100%; height: 100%; }
+  .sheet .row > div { min-width: 0; }
+  .sheet .foot { border-top: .3mm dashed var(--pen); padding-top: 2mm; font-size: 2.3mm; line-height: 1.5; color: #5b4d45; }
+  .sheet .foot b { color: var(--pen); }
+  .fj .land { fill: #efe6d2; stroke: var(--pen); stroke-width: 2.4; stroke-linejoin: round; }
+  .fj .land.on { fill: #f6cfa0; }
+  .fj .sk { fill: none; stroke: var(--pen); stroke-width: 1; opacity: .35; stroke-linejoin: round; }
+  .fj .wave { fill: none; stroke: #6f9fc4; stroke-width: 2.2; stroke-linecap: round; opacity: .55; }
+  .fj text { font-family: var(--hand); fill: var(--pen); }
+  .fj .cn { font-size: 30px; opacity: .5; }
+  .fj .lab { font-size: 46px; paint-order: stroke; stroke: #fbf6ea; stroke-width: 9px; stroke-linejoin: round; }
+  .fj .lab2 { font: 600 21px "Inter", sans-serif; fill: #b4532a; letter-spacing: .04em; paint-order: stroke; stroke: #fbf6ea; stroke-width: 7px; stroke-linejoin: round; }
+  .fj .lead { fill: none; stroke: var(--pen); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+  .fj .star { fill: #e2a23a; stroke: var(--pen); stroke-width: 2.2; stroke-linejoin: round; }
+  .fj .sea { font-size: 40px; fill: #6f9fc4; opacity: .8; letter-spacing: .3em; }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    html, body { background: #fff !important; }
+    #site-header, #site-footer, .pm-hero, .pm-after, .skip { display: none !important; }
+    main { padding: 0 !important; }
+    .sheet-scroll { overflow: visible; padding: 0; }
+    .sheet { box-shadow: none; border-radius: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="pm-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="map.html"><span lang="zh-CN">星光地图</span><span lang="en">Starlight Map</span></a><span aria-hidden="true">/</span><span><span lang="zh-CN">福建手绘地图</span><span lang="en">Hand-drawn Fujian map</span></span></nav>
+      <h1><span lang="zh-CN">把星光地图印出来</span><span lang="en">Print the Starlight Map</span></h1>
+      <p class="lede"><span lang="zh-CN">一张 A4，一家店一个二维码。</span><span lang="en">One A4 sheet, one QR code per shop.</span></p>
+      <div class="btn-row mt-2">
+        <button class="btn btn-terra" type="button" id="printBtn"><span data-icon="print"></span><span lang="zh-CN">打印或存为 PDF</span><span lang="en">Print or save as PDF</span></button>
+        <a class="btn btn-ghost" href="map.html?cat=shop#explore"><span lang="zh-CN">看线上地图</span><span lang="en">See the online map</span></a>
+      </div>
+      <p class="muted mt-2" style="font-size:.88rem"><span lang="zh-CN">A4 · 横向 · 勾选“背景图形”</span><span lang="en">A4 · landscape · tick "Background graphics"</span></p>
+    </div>
+  </section>
+
+  <div class="sheet-scroll"><div class="sheet" id="sheet" aria-label="Printable map / 可打印地图"></div></div>
+
+  <section class="section-tight pm-after">
+    <div class="wrap">
+      <div class="note-box"><span data-icon="info"></span><div>
+        <p><span lang="zh-CN">线上生成版，边界为示意。想在门店或社区摆放？<a href="suggest.html">告诉我们</a>。</span><span lang="en">Generated edition; boundaries are illustrative. Want to stock it? <a href="suggest.html">Tell us</a>.</span></p>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/site.js?v=6"></script>
+<script src="js/vendor/qrcode/qrcode.js"></script>
+<script src="data/site-config.js?v=1"></script>
+<script src="data/map-places.js?v=2"></script>
+<script src="data/fujian-outline.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var MB = window.MB, esc = MB.esc, FJ = window.MB_FUJIAN, cfg = window.MB_CONFIG || {};
+  var base = cfg.siteUrl || location.origin;
+  var ORDER = ["宁德", "福州", "莆田", "泉州", "厦门", "漳州", "龙岩", "三明", "南平"];
+  var shops = (window.MB_PLACES || []).filter(function (p) { return p.cat === "shop" && p.prov.zh === "福建"; })
+    .sort(function (a, b) { return ORDER.indexOf(a.city.zh) - ORDER.indexOf(b.city.zh) || b.lat - a.lat; });
+  shops.forEach(function (p, i) { p._n = i + 1; });
+  var qr = function (url, cell) { var q = qrcode(0, "M"); q.addData(url); q.make(); return q.createSvgTag({ cellSize: cell || 2, margin: 0, scalable: true }); };
+  var xy = function (lng, lat) { return [(lng - FJ.lon0) * FJ.k * FJ.s, (FJ.lat1 - lat) * FJ.s]; };
+
+  // one star per city, at the average position of its shops
+  var byCity = {};
+  shops.forEach(function (p) { (byCity[p.city.zh] = byCity[p.city.zh] || []).push(p); });
+  var star = function (x, y, r) {
+    var d = ""; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? "L" : "M") + (x + Math.cos(a) * rr).toFixed(1) + "," + (y + Math.sin(a) * rr).toFixed(1); }
+    return '<path class="star" d="' + d + 'Z"/>';
+  };
+  var marks = Object.keys(byCity).map(function (c) {
+    var list = byCity[c], x = 0, y = 0;
+    list.forEach(function (p) { var q = xy(p.lng, p.lat); x += q[0] / list.length; y += q[1] / list.length; });
+    var nums = list.length > 1 ? list[0]._n + "–" + list[list.length - 1]._n : String(list[0]._n), lx = (x + 34).toFixed(0);
+    return star(x, y, 24) + '<text class="lab" x="' + lx + '" y="' + (y + 10).toFixed(0) + '">' + esc(c) + '</text><text class="lab2" x="' + lx + '" y="' + (y + 38).toFixed(0) + '">' + esc(list[0].city.en) + " · No. " + nums + "</text>";
+  }).join("");
+
+  var on = function (c) { return !!byCity[c.zh]; };
+  var land = FJ.cities.map(function (c) { return '<path class="land' + (on(c) ? " on" : "") + '" d="' + c.d + '" filter="url(#rough)"/><path class="sk" d="' + c.d + '" filter="url(#rough2)"/>'; }).join("");
+  var names = FJ.cities.filter(function (c) { return !on(c); }).map(function (c) { return '<text class="cn" text-anchor="middle" x="' + c.x + '" y="' + c.y + '">' + esc(c.zh) + "</text>"; }).join("");
+  var waves = [[640, 1010], [780, 900], [880, 760], [900, 560], [930, 380], [700, 1060], [860, 1000], [940, 880]].map(function (w) {
+    return '<path class="wave" d="M' + w[0] + "," + w[1] + " q10,-10 20,0 t20,0 t20,0" + '"/>';
+  }).join("");
+  var svg = '<svg class="fj" viewBox="0 0 ' + FJ.w + " " + FJ.h + '" role="img" aria-label="福建地图 Map of Fujian">' +
+    '<defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>' +
+    '<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11"/></filter></defs>' +
+    waves + land + names + marks +
+    '<text class="sea" x="700" y="1040" transform="rotate(-38 700 1040)">台湾海峡</text>' +
+    '<g transform="translate(110,960)"><circle r="46" fill="none" stroke="#3b2f2a" stroke-width="2" filter="url(#rough)"/><path d="M0,-58 L11,0 L0,14 L-11,0Z" fill="#3b2f2a"/><path d="M0,58 L8,0 L-8,0Z" fill="none" stroke="#3b2f2a" stroke-width="2"/><text x="0" y="-66" text-anchor="middle" style="font-size:30px">北 N</text></g>' +
+    "</svg>";
+
+  var rows = shops.map(function (p) {
+    return '<div class="row"><span class="no">' + p._n + "</span><div><b>" + esc(p.name.zh) + (p.status === "unconfirmed" ? "<small>待复核</small>" : "") + "</b><span>" + esc(p.city.zh + " · " + (p.addr || "")) + "</span><span>" + esc(p.name.en) + '</span></div><div class="q">' + qr(base + "/place.html?id=" + encodeURIComponent(p.id)) + "</div></div>";
+  }).join("");
+
+  document.getElementById("sheet").innerHTML = "<div>" + svg + '</div><div class="col">' +
+    '<div class="ttl"><div><h2>星光地图 · 福建</h2><div class="en">Starlight Map · Fujian</div><p>这些小店里，有自闭症和心智障碍青年在工作。去喝杯咖啡、吃盒饺子，就是在支持一份工作。<br>Autistic and intellectually disabled young adults work in these shops. Buying a coffee or a box of dumplings supports a job.</p></div>' +
+    '<div class="bigqr">' + qr(base + "/map.html", 3) + "全国线上地图<br>Full online map</div></div>" +
+    '<div class="rows" style="--n:' + Math.max(shops.length, 9) + '">' + rows + "</div>" +
+    '<div class="foot"><b>出发前请先确认营业时间。</b>位置为示意；扫码查看地址、导航和信息来源。Please check opening hours before you go. Positions are indicative; scan for address, directions and sources. · MindBridge · ' + esc(base.replace(/^https?:\/\//, "")) + " · " + esc(window.MB_MAP_CHECKED || "") + "</div></div>";
+
+  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

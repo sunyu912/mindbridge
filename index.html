@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 </head>
 <body>
@@ -59,12 +59,13 @@
     <div class="wrap">
       <div class="map-teaser reveal">
         <div>
-          <span class="eyebrow"><span lang="zh-CN">新 · 星光地图</span><span lang="en">New · Starlight Map</span></span>
-          <h2><span lang="zh-CN">公益商业生态圈，一张地图看全</span><span lang="en">The whole inclusive ecosystem on one map</span></h2>
-          <p><span lang="zh-CN">去哪里买一杯自闭症青年做的咖啡？哪些企业提供就业机会？身边有哪些教育支持机构？点开地图上的任意一点，直接看到地址、介绍和咨询入口。</span><span lang="en">Where can you buy a coffee made by an autistic barista? Which employers are hiring? What education support is nearby? Tap any pin for the address, what the place does and where to ask.</span></p>
-          <a class="btn btn-terra" href="map.html"><span lang="zh-CN">打开星光地图</span><span lang="en">Open the Starlight Map</span></a>
+          <span class="eyebrow"><span lang="zh-CN">星光地图</span><span lang="en">Starlight Map</span></span>
+          <h2><span lang="zh-CN">每一颗星，都是一个可以走进去的地方</span><span lang="en">Every star is a place you can walk into</span></h2>
+          <div class="star-legend" data-map-teaser></div>
+          <div class="btn-row" style="margin-top:22px"><a class="btn btn-terra" href="map.html"><span lang="zh-CN">打开地图</span><span lang="en">Open the map</span></a>
+          <a class="btn btn-ghost" href="map.html#social"><span lang="zh-CN">小红书 · 抖音 · 快手</span><span lang="en">Xiaohongshu · Douyin · Kuaishou</span></a></div>
         </div>
-        <div class="map-teaser-nums" data-map-teaser></div>
+        <a href="map.html" data-constellation aria-label="Starlight Map"></a>
       </div>
     </div>
   </section>
@@ -257,11 +258,11 @@
 
 <footer id="site-footer"></footer>
 
-<script src="data/map-places.js?v=1"></script>
+<script src="data/map-places.js?v=2"></script>
 <script src="data/articles-knowledge.js?v=4"></script>
 <script src="data/articles-parents.js?v=4"></script>
 <script src="data/articles-news.js?v=4"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 <script>
 (function () {
   // dot fields: highlight the "1"

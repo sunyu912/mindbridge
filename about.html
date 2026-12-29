@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 <style>
   .subnav { position: sticky; top: 72px; z-index: 40; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -24,6 +24,14 @@
   .letter::before { content: "\201C"; position: absolute; top: 6px; left: 22px; font: 600 6.5rem/1 var(--serif-en); color: var(--terra); opacity: .28; }
   .letter p { font-family: var(--display); font-size: 1.14em; line-height: 1.85; color: var(--ink); }
   .letter .sig { margin-top: 28px; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: .92rem; color: var(--ink-3); }
+  .origin-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ostep { position: relative; display: grid; gap: 8px; align-content: start; padding: 28px; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--oc); text-decoration: none; color: inherit; }
+  a.ostep:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .ostep .on { font: 600 .95rem/1 var(--serif-en); color: var(--oc); letter-spacing: .06em; }
+  .ostep .oi { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--oc); color: #fff; margin: 6px 0; }
+  .ostep .oi svg { width: 28px; height: 28px; }
+  .ostep h3 { font-size: 1.25rem; } .ostep p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+  @media (max-width: 860px) { .origin-steps { grid-template-columns: 1fr; } }
   .mission-statement { font-family: var(--display); font-size: clamp(1.35rem, 2.5vw, 1.95rem); line-height: 1.6; color: #fff; max-width: 30em; margin: 0; }
   .contact-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
   .contact-list li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .95em; }
@@ -67,6 +75,7 @@
   <div class="subnav">
     <nav class="wrap pill-nav" aria-label="On this page">
       <a href="#founder"><span lang="zh-CN">发起人的话</span><span lang="en">From the founder</span></a>
+      <a href="#origin"><span lang="zh-CN">项目起点</span><span lang="en">Where it began</span></a>
       <a href="#mission"><span lang="zh-CN">使命与工作方式</span><span lang="en">Mission &amp; approach</span></a>
       <a href="#faq"><span lang="zh-CN">常见问题</span><span lang="en">FAQ</span></a>
       <a href="#safety"><span lang="zh-CN">安全与隐私</span><span lang="en">Safety &amp; privacy</span></a>
@@ -97,6 +106,33 @@
           <span lang="zh-CN">— MindBridge 发起人</span><span lang="en">— MindBridge founder</span>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ============ ORIGIN ============ -->
+  <section class="section bg-2" id="origin">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span lang="zh-CN">项目起点</span><span lang="en">Where it began</span></span>
+        <h2><span lang="zh-CN">从一则招募帖，到一张地图</span><span lang="en">From one post to one map</span></h2>
+      </div>
+      <div class="origin-steps">
+        <a class="ostep reveal" href="https://www.xiaohongshu.com/discovery/item/694a4aff000000000d03a19e?xsec_source=app_share&amp;xsec_token=CBZnksRhoROKRw1MWBSfBU9R2Z5luYlWLSOSwHapahgz8%3D" target="_blank" rel="noopener" style="--oc:#ff2442">
+          <span class="on">2025.12</span><span class="oi" data-icon="heart"></span>
+          <h3><span lang="zh-CN">一则帖子</span><span lang="en">One post</span></h3>
+          <p><span lang="zh-CN">北京义工联盟在小红书招募志愿者，陪伴自闭症儿童。</span><span lang="en">A Beijing volunteer group asks on Xiaohongshu for people to accompany autistic children.</span> ↗</p>
+        </a>
+        <div class="ostep reveal" style="--oc:#f2a51f">
+          <span class="on"><span lang="zh-CN">发现</span><span lang="en">Insight</span></span><span class="oi" data-icon="search"></span>
+          <h3><span lang="zh-CN">机会很具体，却很难找</span><span lang="en">Concrete, but hard to find</span></h3>
+          <p><span lang="zh-CN">它们散落在信息流里，刷到才知道。</span><span lang="en">Scattered across feeds — you only know if it scrolls past.</span></p>
+        </div>
+        <a class="ostep reveal" href="map.html" style="--oc:#3f8f4a">
+          <span class="on">2026</span><span class="oi" data-icon="map"></span>
+          <h3><span lang="zh-CN">一张地图</span><span lang="en">One map</span></h3>
+          <p><span lang="zh-CN">门店、就业、教育，汇到一处，逐条注明来源。</span><span lang="en">Shops, jobs and education in one place, each with its source.</span> →</p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -382,7 +418,7 @@
 <script src="data/articles-knowledge.js?v=4"></script>
 <script src="data/articles-parents.js?v=4"></script>
 <script src="data/articles-news.js?v=4"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 <script>
 (function () {
   // highlight the in-page nav pill for the section being read
