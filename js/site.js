@@ -221,6 +221,31 @@
     return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + places.length + ' places"><rect width="' + W + '" height="' + H + '" rx="24" fill="#14254a"/>' + sky + glow + dots + "</svg>";
   }
 
+  /* A drawn map of China with every place on it (needs data/china-outline.js). */
+  function chinaMap(places) {
+    var C = window.MB_CHINA; if (!C) return constellation(places);
+    var X = function (lng) { return (lng - C.lon0) * C.k * C.s; }, Y = function (lat) { return (C.lat1 - lat) * C.s; };
+    var col = { shop: "#d9731a", work: "#2f6fd6", edu: "#3f8f4a" }, per = {}, seen = {}, dots = "", shapes = "", labels = "";
+    places.forEach(function (p) { per[p.prov.zh] = (per[p.prov.zh] || 0) + 1; });
+    C.regions.forEach(function (r) {
+      var n = per[r.zh] || 0, fill = n >= 8 ? "#eeb48c" : n >= 4 ? "#f3cdb0" : n ? "#f7e2d0" : "#efe6d4";
+      shapes += '<path d="' + r.d + '" fill="' + fill + '"/>';
+    });
+    places.forEach(function (p) {
+      if (!isFinite(p.lat)) return;
+      var key = p.city.zh, n = seen[key] = (seen[key] || 0) + 1, a = n * 2.4, r = n === 1 ? 0 : 5 + n * 1.7;   // fan out places sharing a city
+      dots += '<circle cx="' + (X(p.lng) + Math.cos(a) * r).toFixed(1) + '" cy="' + (Y(p.lat) + Math.sin(a) * r).toFixed(1) + '" r="6.4" fill="' + col[p.cat] + '" stroke="#fffdf9" stroke-width="1.8"/>';
+    });
+    var off = { "北京": [-58, -22], "上海": [30, -6], "福建": [44, 12], "广东": [-46, 62], "香港": [52, 44], "江苏": [44, -20], "浙江": [50, 6], "四川": [-56, 0], "湖南": [-52, 10], "山东": [40, -24], "湖北": [-52, -8] };
+    C.regions.forEach(function (r) {
+      var n = per[r.zh] || 0; if (n < 3) return;
+      var o = off[r.zh] || [0, -26];
+      labels += '<text x="' + (r.x + o[0]).toFixed(0) + '" y="' + (r.y + o[1]).toFixed(0) + '" text-anchor="middle">' + (lang() === "en" ? r.en : r.zh) + " " + n + "</text>";
+    });
+    return '<svg viewBox="0 0 1000 ' + C.h + '" role="img" aria-label="' + places.length + ' places"><defs><filter id="cnw" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>' +
+      '<g filter="url(#cnw)" stroke="#3b2f2a" stroke-width="1.5" stroke-linejoin="round">' + shapes + "</g>" + dots + '<g class="cn-lab">' + labels + "</g></svg>";
+  }
+
   /* ---------- reveal ---------- */
   function reveal() {
     var els = document.querySelectorAll(".reveal:not(.in)");
@@ -321,6 +346,14 @@
       }).join("");
     });
 
+    // drawn China map with every place: <div data-china-map></div>; big counts: <div data-map-nums></div>
+    function drawChina() { document.querySelectorAll("[data-china-map]").forEach(function (el) { el.innerHTML = chinaMap(places); }); }
+    drawChina(); document.addEventListener("mb:lang", drawChina);
+    document.querySelectorAll("[data-map-nums]").forEach(function (el) {
+      el.innerHTML = [["shop", { zh: "公益门店", en: "shops" }], ["work", { zh: "包容就业", en: "employers" }], ["edu", { zh: "教育支持", en: "education" }]].map(function (r) {
+        return '<div data-cat="' + r[0] + '"><b>' + nCat(r[0]) + "</b><span>" + bi(r[1]) + "</span></div>";
+      }).join("");
+    });
     // star map: every place as a dot, <div data-constellation></div>
     document.querySelectorAll("[data-constellation]").forEach(function (el) { el.innerHTML = constellation(places); });
     // social platforms: <div data-social-tiles></div>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=13">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 <style>
   .im-hero { padding: clamp(48px, 7vw, 88px) 0 clamp(28px, 4vw, 48px); }
@@ -82,10 +82,10 @@
       <div>
         <span class="eyebrow"><span lang="zh-CN">影响与进展</span><span lang="en">Impact &amp; progress</span></span>
         <h1><span lang="zh-CN">已经亮起的星</span><span lang="en">The stars already lit</span></h1>
-        <p class="lede"><span lang="zh-CN">数字来自地图数据；标“示例数据”的三项待填入真实数字。</span><span lang="en">Counted from the map data; the three rows tagged “Sample data” await real figures.</span></p>
+        <p class="lede"><span lang="zh-CN">地图数据与项目团队的统计。</span><span lang="en">Counted from the map data and the project team’s records.</span></p>
         <p class="muted" style="font-size:.88rem"><span lang="zh-CN">核验于 <span data-checked></span></span><span lang="en">Checked <span data-checked></span></span></p>
       </div>
-      <a href="map.html" data-constellation aria-label="Starlight Map"></a>
+      <a href="map.html" data-china-map aria-label="Starlight Map"></a>
     </div>
   </section>
 
@@ -174,9 +174,10 @@
 </main>
 
 <footer id="site-footer"></footer>
-<script src="js/site.js?v=8"></script>
+<script src="js/site.js?v=10"></script>
+<script src="data/china-outline.js?v=1"></script>
 <script src="data/map-places.js?v=10"></script>
-<script src="data/impact.js?v=2"></script>
+<script src="data/impact.js?v=3"></script>
 <script>
 (function () {
   "use strict";

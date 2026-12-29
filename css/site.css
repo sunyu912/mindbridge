@@ -796,3 +796,26 @@ details.fold > summary h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 details.fold[open] { padding-bottom: clamp(32px, 5vw, 56px); }
 section[data-fold] .wrap { display: block; }
 details.fold > summary h2 { font-size: clamp(1.2rem, 2vw, 1.5rem) !important; margin: 0 !important; max-width: none; }
+
+/* Home: drawn map of China with every place on it */
+.map-pic { display: grid; grid-template-columns: minmax(240px, .55fr) 1.45fr; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(20px, 3vw, 36px); background: #fbf6ea; border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; color: var(--ink); }
+.map-pic-copy { display: grid; gap: 22px; justify-items: start; }
+.map-pic-copy h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.map-pic-nums { display: grid; gap: 14px; }
+.map-pic-nums div { display: flex; align-items: baseline; gap: 12px; }
+.map-pic-nums b { font: 700 clamp(2.2rem, 4.4vw, 3.4rem)/1 var(--sans-en); min-width: 1.5em; }
+.map-pic-nums [data-cat="shop"] b { color: var(--c-shop); } .map-pic-nums [data-cat="work"] b { color: var(--c-work); } .map-pic-nums [data-cat="edu"] b { color: var(--c-edu); }
+.map-pic-nums span { font-weight: 600; color: var(--ink-2); }
+.map-pic-art svg { width: 100%; height: auto; display: block; }
+.map-pic .cn-lab text { font: 700 19px var(--body); fill: #3b2f2a; paint-order: stroke; stroke: #fbf6ea; stroke-width: 5px; stroke-linejoin: round; }
+@media (max-width: 760px) { .map-pic { grid-template-columns: 1fr; } .map-pic-art { order: -1; } .map-pic-nums { grid-auto-flow: column; gap: 18px; } .map-pic-nums div { flex-direction: column; gap: 4px; } }
+html[data-theme="dark"] .map-pic { color: #1d2433; } html[data-theme="dark"] .map-pic-nums span { color: #44506a; }
+
+/* Home: two picture tiles in place of the old text row */
+.tile.t5 { grid-column: span 3; background: var(--card); }
+.tile.t5 .tile-img { aspect-ratio: 21 / 9; }
+@media (max-width: 960px) { .tile.t5 { grid-column: span 2; } }
+@media (max-width: 600px) { .tile.t5 { grid-column: span 1; } }
+[data-china-map] svg { width: 100%; height: auto; display: block; }
+[data-china-map] .cn-lab text { font: 700 19px var(--body); fill: #3b2f2a; paint-order: stroke; stroke: #fbf6ea; stroke-width: 5px; stroke-linejoin: round; }
+a[data-china-map], div[data-china-map]:not(.map-pic-art) { background: #fbf6ea; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px; display: block; }

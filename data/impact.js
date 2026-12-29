@@ -5,14 +5,14 @@
    "示例数据 / Sample data". Replace them with real counts and set sample to false. */
 window.MB_IMPACT = {
   updated: "2026-12",
-  sample: true,
+  sample: false,
   measures: {
     mapsPrinted: null,      // hand-drawn maps printed
-    mapsDistributed: 120,   // maps actually handed out or picked up (plan target: 500+)
-    pickupPoints: 4,        // shops / community centres that stock the map
+    mapsDistributed: 498,  // maps actually handed out or picked up (plan target: 500+)
+    pickupPoints: 39,       // shops / community centres that stock the map
     shopVisits: null,       // shop visits by the project team for the survey
     tipsReceived: null,     // suggestions and corrections received through the form
-    volunteers: 15          // people who have helped check or build the map
+    volunteers: 22          // people who have helped check or build the map
   },
   log: [
     { date: "2025-12", zh: "一则北京义工团体招募自闭症儿童陪伴志愿者的帖子，成为 MindBridge 的起点。", en: "A Beijing volunteer group's call for people to accompany autistic children becomes the starting point for MindBridge." },
