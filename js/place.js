@@ -76,7 +76,7 @@
   if (window.qrcode) { var q = qrcode(0, "M"); q.addData(url); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
 
   if (window.L && isFinite(p.lat) && isFinite(p.lng)) {
-    var zoom = p.geo === "city" ? 12 : 15;
+    var zoom = p.geo === "city" ? 12 : p.geo === "district" ? 13 : 15;
     var map = L.map("pmap", { scrollWheelZoom: false, zoomControl: true }).setView([p.lat, p.lng], zoom);
     MB.basemap(map);
     L.marker([p.lat, p.lng], { icon: MB.pin(p.cat), title: p.name.zh, keyboard: false }).addTo(map);

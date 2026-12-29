@@ -52,7 +52,7 @@ Do NOT include the "资料来源" heading or source lines inside body — put th
   phone: "public shop or office number",       // optional, never a private number
   src: { url, name },                   // REQUIRED: the public source this entry was checked against
   status: "confirmed" | "unconfirmed",  // "unconfirmed" shows a "to re-check" label
-  geo: "address" | "landmark" | "street" | "city",   // how exact the pin is; shown on the place page
+  geo: "address" | "landmark" | "street" | "district" | "city",   // how exact the pin is; shown on the place page
   more: {                               // optional, shown on place.html
     sells: { zh, en }, hours: { zh, en }, online: { zh, en }, onlineUrl: "…",
     runBy: { zh, en }, staff: { zh, en },   // staff: aggregate only, never an individual

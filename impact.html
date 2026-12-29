@@ -175,7 +175,7 @@
 
 <footer id="site-footer"></footer>
 <script src="js/site.js?v=6"></script>
-<script src="data/map-places.js?v=3"></script>
+<script src="data/map-places.js?v=4"></script>
 <script src="data/impact.js?v=1"></script>
 <script>
 (function () {
@@ -232,7 +232,7 @@
   }).join("");
 
   var pc = function (k) { return P.length ? Math.round(k / P.length * 100) + "%" : "–"; };
-  var conf = n(function (p) { return p.status !== "unconfirmed"; }), fine = n(function (p) { return p.geo !== "city"; });
+  var conf = n(function (p) { return p.status !== "unconfirmed"; }), fine = n(function (p) { return p.geo !== "city" && p.geo !== "district"; });
   $("qual").innerHTML = [
     [{ zh: "附公开来源的地点", en: "Places citing a public source" }, n(function (p) { return p.src && p.src.url; }) + " / " + P.length],
     [{ zh: "近期来源确认仍在运营", en: "Confirmed operating by a recent source" }, conf + " (" + pc(conf) + ")"],

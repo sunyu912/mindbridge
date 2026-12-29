@@ -49,6 +49,7 @@
   MB.geoLabel = function (p) {
     return p.geo === "address" || p.geo === "landmark" ? { zh: "位置精确到街区", en: "Pin is accurate to the block" }
       : p.geo === "street" ? { zh: "位置精确到街道", en: "Pin is accurate to the street" }
+      : p.geo === "district" ? { zh: "位置精确到乡镇或社区", en: "Pin is accurate to the neighbourhood" }
       : { zh: "位置为所在城区的大致位置", en: "Pin shows the general district only" };
   };
   /* directions link pair (高德 for zh, Google Maps for en) */
