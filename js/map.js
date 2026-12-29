@@ -150,7 +150,7 @@
     event: { zh: "年度活动", en: "Annual event" }
   };
   if ($("chan")) $("chan").innerHTML = CHANNELS.filter(function (c) { return c.kind !== "platform-search"; }).map(function (c) {
-    return '<a class="reveal" href="' + esc(c.link) + '" target="_blank" rel="noopener"><small>' + bi(KIND[c.kind] || KIND.programme) + " · " + bi(c.scope) + "</small><strong>" +
+    return '<a class="reveal" href="' + esc(c.link) + '" target="_blank" rel="noopener"><small>' + bi(KIND[c.kind] || KIND.programme) + " · " + bi(c.scope) + (c.cnOnly ? " · " + bi({ zh: "需中国大陆网络", en: "opens in mainland China only" }) : "") + "</small><strong>" +
       bi(c.name) + ' ↗</strong><span class="d">' + bi(c.desc) + "</span></a>";
   }).join("");
 
