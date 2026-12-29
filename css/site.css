@@ -3,6 +3,11 @@
    Calm editorial: warm paper, deep indigo ink, terracotta accent
    ========================================================= */
 
+/* 阿里巴巴普惠体 2.0 — subset to the characters this site uses (tools/subset_font.py), self-hosted. */
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2") format("woff2"); }
+
 :root {
   --paper: #fbf7f0;
   --paper-2: #f4ede1;
@@ -25,7 +30,7 @@
   --focus: #2f6fde;
 
   --serif-zh: "Noto Serif SC", "Songti SC", "STSong", serif;
-  --sans-zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --sans-zh: "Alibaba PuHuiTi", "Alibaba PuHuiTi 2.0", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --serif-en: "Fraunces", Georgia, serif;
   --sans-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: var(--sans-en), var(--sans-zh);
