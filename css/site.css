@@ -297,7 +297,7 @@ a.card:hover, .card.hover:hover { transform: translateY(-4px); box-shadow: var(-
 .a-card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .a-card:hover .thumb img { transform: scale(1.04); }
 .a-card .thumb .num { position: absolute; left: 16px; top: 14px; font: 600 .8rem/1 var(--body); color: #fff; background: rgba(20,24,32,.55); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 999px; }
-.a-card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.a-card .a-body { margin: 0; padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .a-card h3 { font-size: 1.2rem; line-height: 1.35; }
 .a-card p { color: var(--ink-2); font-size: .92em; margin: 0; }
 .a-card p > span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -314,7 +314,7 @@ a.card:hover, .card.hover:hover { transform: translateY(-4px); box-shadow: var(-
 .feature .thumb { min-height: 360px; overflow: hidden; }
 .feature .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 .feature:hover .thumb img { transform: scale(1.03); }
-.feature .body { padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.feature .a-body { margin: 0; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 16px; justify-content: center; }
 .feature h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
 .feature p { color: var(--ink-2); margin: 0; }
 @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } .feature .thumb { min-height: 240px; } }

@@ -178,7 +178,7 @@
       '<a class="a-card reveal" href="article.html?id=' + a.id + '">' +
       '<div class="thumb' + (a.img ? "" : " typo") + '">' + thumb + (a.img ? "" : "<span>" + a.num + "</span>") +
       (a.img ? '<span class="num">' + a.num + "</span>" : "") + "</div>" +
-      '<div class="body"><span class="chip ' + (a.series === "parents" ? "terra" : a.series === "news" ? "sage" : "") + '">' + bi(a.tag) + "</span>" +
+      '<div class="a-body"><span class="chip ' + (a.series === "parents" ? "terra" : a.series === "news" ? "sage" : "") + '">' + bi(a.tag) + "</span>" +
       "<h3>" + bi(a.title) + "</h3><p>" + bi(a.summary) + "</p>" +
       '<div class="meta">' + icon("clock") + bi(minsLabel(a)) + "</div></div></a>"
     );
@@ -187,7 +187,7 @@
     return '<a class="index-row" href="article.html?id=' + a.id + '"><span class="n">' + a.num + "</span><div><h3>" + bi(a.title) + "</h3><p>" + bi(a.tag) + " · " + bi(minsLabel(a)) + '</p></div><span class="go">' + icon("arrow") + "</span></a>";
   }
   function feature(a) {
-    return '<a class="feature reveal" href="article.html?id=' + a.id + '"><div class="thumb"><img src="' + a.img + '" alt="" loading="lazy"></div><div class="body">' +
+    return '<a class="feature reveal" href="article.html?id=' + a.id + '"><div class="thumb"><img src="' + a.img + '" alt="" loading="lazy"></div><div class="a-body">' +
       '<span class="chip ' + (a.series === "parents" ? "terra" : "") + '">' + bi(a.tag) + "</span><h3>" + bi(a.title) + "</h3><p>" + bi(a.dek || a.summary) + '</p><span class="link-arrow">' +
       bi({ zh: "阅读全文", en: "Read the article" }) + "</span></div></a>";
   }
