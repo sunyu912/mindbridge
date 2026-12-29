@@ -62,3 +62,7 @@ Do NOT include the "资料来源" heading or source lines inside body — put th
 `window.MB_CHANNELS` lists volunteer programmes and platform links (`kind`, `name`, `scope`, `desc`, `link`).
 Update `window.MB_MAP_CHECKED` (YYYY-MM) whenever the list is re-verified.
 Do not add anyone's personal name, photo or story to this file.
+
+## Videos (`data/media.js`)
+
+`MB_MEDIA[placeId] = { accounts: [{p, name, url?}], videos: [{url, title, outlet, date}] }`. Accounts must be the place's or its operator's own and named by a public source; an account without `url` (视频号, 公众号) gets a copy-name button. Videos must play without login. No personal accounts of staff or families.

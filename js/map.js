@@ -70,7 +70,7 @@
       '<p class="where">' + bi(p.city) + (p.addr ? " · " + esc(p.addr) : "") + (p.opened ? " · " + bi({ zh: p.opened + " 开业", en: "opened " + p.opened }) : "") + "</p>" +
       "<p>" + bi(p.desc) + "</p>" +
       (p.phone ? '<p class="where">' + icon("phone", "ph") + " " + ext("tel:" + p.phone.replace(/[^\d+]/g, ""), esc(p.phone)) + "</p>" : "") +
-      '<div class="acts">' + main + nav + "</div>" + MB.social(p.name.zh) + more +
+      '<div class="acts">' + main + nav + "</div>" + (MB.mediaOf(p.id) ? '<a class="pop-vid" href="place.html?id=' + encodeURIComponent(p.id) + '#watch">▶ ' + bi({ zh: "看视频", en: "Watch videos" }) + "</a>" : "") + MB.social(p.name.zh) + more +
       '<p class="src">' + bi({ zh: "来源：", en: "Source: " }) + (p.src && p.src.url ? ext(p.src.url, esc(p.src.name || p.src.url)) : "") + "</p></div>";
   }
 

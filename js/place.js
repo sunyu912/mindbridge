@@ -56,6 +56,7 @@
     "</div></section>" +
     '<section class="section-tight" style="padding-top:0" data-cat="' + p.cat + '"><div class="wrap pl-grid">' +
       '<div><div class="card"><dl class="facts">' + facts + '</dl><div class="pl-acts">' + acts + '</div><div class="pl-soc"><span>' + bi({ zh: "看看大家怎么说", en: "See what people post" }) + "</span>" + MB.social(p.name.zh) + "</div></div>" +
+        MB.media(p.id) +
         (p.status === "unconfirmed" ? '<div class="note-box terra mt-2">' + icon("alert") + "<div><p>" + bi({ zh: "未找到近期公开信息，出发前请先确认。", en: "No recent public information found — confirm before you go." }) + "</p></div></div>" : "") +
         '<div class="note-box mt-2">' + icon("info") + '<div><p class="pl-src" style="margin:0"><b>' + bi({ zh: "信息来源", en: "Where this comes from" }) + "</b><br>" +
           srcs.map(function (s) { return ext(s.url, esc(s.name || s.url)); }).join("<br>") +

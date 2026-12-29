@@ -206,6 +206,47 @@
     }).join("") + "</span>";
   }
 
+  /* ---------- places' own video accounts + public video reports (data/media.js) ---------- */
+  var MEDIA_P = {
+    channels: { zh: "视频号", en: "WeChat Channels", c: "#fa9d3b", app: { zh: "微信", en: "WeChat" } }, gzh: { zh: "公众号", en: "WeChat account", c: "#07c160", app: { zh: "微信", en: "WeChat" } },
+    douyin: { zh: "抖音", en: "Douyin", c: "#161823" }, xhs: { zh: "小红书", en: "Xiaohongshu", c: "#ff2442" }, bilibili: { zh: "哔哩哔哩", en: "Bilibili", c: "#00a1d6" }, kuaishou: { zh: "快手", en: "Kuaishou", c: "#ff4906" },
+    youtube: { zh: "YouTube", en: "YouTube", c: "#e62117" }, instagram: { zh: "Instagram", en: "Instagram", c: "#c13584" }, facebook: { zh: "Facebook", en: "Facebook", c: "#1877f2" }
+  };
+  var PLAY = '<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.6v8.8l6.6-4.4z" fill="#fff"/></svg>';
+  function mediaOf(id) { var m = (window.MB_MEDIA || {})[id]; return m && ((m.accounts || []).length || (m.videos || []).length) ? m : null; }
+  function acct(a) {
+    var P = MEDIA_P[a.p] || { zh: a.p, en: a.p, c: "#555" }, inner = '<i style="background:' + P.c + '">' + bi(P) + "</i><b>" + esc(a.name) + "</b>";
+    if (a.url) return '<a class="acct" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + inner + "</a>";
+    // 视频号 / 公众号 have no web address: copy the name, then search inside the app
+    return '<button type="button" class="acct" data-copy="' + esc(a.name) + '" data-app-zh="' + esc((P.app || P).zh) + '" data-app-en="' + esc((P.app || P).en) + '">' + inner + '<em>' + bi({ zh: "复制", en: "Copy" }) + "</em></button>";
+  }
+  function vid(v) {
+    return '<a class="vid" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + PLAY + "<span><b>" + esc(v.title) + "</b><small>" + esc(v.outlet) + (v.date ? " · " + esc(v.date) : "") + "</small></span></a>";
+  }
+  function media(id) {
+    var m = mediaOf(id); if (!m) return "";
+    return '<div class="media" id="watch"><h2>' + PLAY + bi({ zh: "看视频", en: "Watch" }) + "</h2>" +
+      ((m.accounts || []).length ? '<div class="accts">' + m.accounts.map(acct).join("") + "</div>" : "") +
+      ((m.videos || []).length ? '<div class="vids">' + m.videos.map(vid).join("") + "</div>" : "") + "</div>";
+  }
+  function videoWall(places) {
+    var tint = ["#1f5fbf", "#2a9fc9", "#3fa652", "#f2c12e", "#f08a1c", "#e2512b"];
+    return places.filter(function (p) { return mediaOf(p.id); }).map(function (p, i) {
+      var m = mediaOf(p.id), seen = {}, chips = (m.accounts || []).filter(function (a) { return !seen[a.p] && (seen[a.p] = 1); }).map(function (a) { var P = MEDIA_P[a.p] || {}; return '<i style="background:' + (P.c || "#555") + '">' + bi(P) + "</i>"; }).join("");
+      if ((m.videos || []).length) chips += '<i class="n">' + m.videos.length + " " + bi({ zh: "条报道", en: m.videos.length > 1 ? "reports" : "report" }) + "</i>";
+      return '<a class="vw" href="place.html?id=' + encodeURIComponent(p.id) + '#watch"><span class="vw-top" style="--t:' + tint[i % tint.length] + '">' + PLAY + '</span><span class="vw-b"><b>' + bi(p.name) + "</b><small>" + bi(p.city) + '</small><span class="vw-chips">' + chips + "</span></span></a>";
+    }).join("");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;
+    var done = function () {
+      var em = b.querySelector("em"), old = em.innerHTML;
+      em.innerHTML = bi({ zh: "已复制，去" + b.dataset.appZh + "搜索", en: "Copied — search in " + b.dataset.appEn }); b.classList.add("ok");
+      setTimeout(function () { em.innerHTML = old; b.classList.remove("ok"); }, 3200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(done, done); else done();
+  });
+
   /* ---------- star map ---------- */
   function constellation(places) {
     var W = 640, H = 470, x = function (lng) { return (lng - 84) / (131 - 84) * W; }, y = function (lat) { return (49 - lat) / (49 - 19) * H; };
@@ -360,6 +401,10 @@
     });
     // star map: every place as a dot, <div data-constellation></div>
     document.querySelectorAll("[data-constellation]").forEach(function (el) { el.innerHTML = constellation(places); });
+    // shops with videos: <div data-video-wall></div>
+    document.querySelectorAll("[data-video-wall]").forEach(function (el) {
+      var h = videoWall(window.MB_PLACES || []); if (h) el.innerHTML = h; else { var sec = el.closest("section"); if (sec) sec.hidden = true; }
+    });
     // social platforms: <div data-social-tiles></div>
     document.querySelectorAll("[data-social-tiles]").forEach(function (el) {
       el.className = "soc-tiles";
@@ -373,7 +418,7 @@
     if (doc.dataset.calm === "on") document.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); });
   }
 
-  window.MB = { social: social, bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
+  window.MB = { media: media, mediaOf: mediaOf, social: social, bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 

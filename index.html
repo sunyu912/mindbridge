@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=16">
+<link rel="stylesheet" href="css/site.css?v=17">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 </head>
 <body>
@@ -257,7 +257,7 @@
 <script src="data/articles-knowledge.js?v=4"></script>
 <script src="data/articles-parents.js?v=4"></script>
 <script src="data/articles-news.js?v=4"></script>
-<script src="js/site.js?v=11"></script>
+<script src="js/site.js?v=12"></script>
 <script>
 (function () {
   // dot fields: highlight the "1"
@@ -268,13 +268,6 @@
   });
   var c = document.getElementById("articleCount");
   if (c && window.MB_ARTICLES) c.textContent = window.MB_ARTICLES.length;
-  // animate profile bars when visible
-  var p = document.getElementById("profiles");
-  function fill() { p.querySelectorAll(".fill").forEach(function (f) { f.style.width = f.dataset.w + "%"; }); }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fill(); io.disconnect(); } }, { threshold: .3 });
-    io.observe(p);
-  } else fill();
 })();
 </script>
 </body>

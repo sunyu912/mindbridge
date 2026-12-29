@@ -4,9 +4,9 @@
    ========================================================= */
 
 /* 阿里巴巴普惠体 2.0 — subset to the characters this site uses (tools/subset_font.py), self-hosted. */
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2") format("woff2"); }
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2") format("woff2"); }
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2?v=2") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2?v=2") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2?v=2") format("woff2"); }
 
 :root {
   --paper: #fbf7f0;
@@ -833,3 +833,29 @@ a[data-china-map], div[data-china-map]:not(.map-pic-art) { background: #fbf6ea; 
 .radar figcaption .k { width: 26px; height: 0; border-top: 4px solid #1d3a6e; margin-left: 14px; }
 .radar figcaption .k.b { border-top: 4px dashed #c8612f; }
 .radar figcaption small { flex-basis: 100%; text-align: center; font-weight: 400; color: var(--ink-3); }
+
+/* Videos: a place's own accounts + public video reports */
+.play { width: 1.25em; height: 1.25em; color: var(--terra); flex: none; }
+.media { margin-top: 22px; }
+.media h2 { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; margin: 0 0 12px; }
+.accts { display: flex; flex-wrap: wrap; gap: 10px; }
+.acct { display: inline-flex; align-items: center; gap: 9px; padding: 5px 14px 5px 5px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card, #fffdf9); color: var(--ink); font: inherit; font-size: .92rem; text-decoration: none; cursor: pointer; }
+.acct:hover { border-color: var(--ink); }
+.acct i, .vw-chips i { font-style: normal; color: #fff; font-weight: 700; font-size: .78rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.acct em { font-style: normal; font-size: .8rem; color: var(--terra); font-weight: 600; }
+.acct.ok { border-color: var(--sage); } .acct.ok em { color: var(--sage); }
+.vids { display: grid; gap: 10px; margin-top: 12px; }
+.vid { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card, #fffdf9); color: var(--ink); text-decoration: none; }
+.vid:hover { border-color: var(--terra); }
+.vid .play { width: 40px; height: 40px; }
+.vid b { display: block; line-height: 1.35; } .vid small { color: var(--ink-3); }
+.video-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.vw { display: grid; grid-template-rows: auto 1fr; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card, #fffdf9); color: var(--ink); text-decoration: none; }
+.vw:hover { border-color: var(--ink); }
+.vw-top { display: grid; place-items: center; aspect-ratio: 16 / 8; background: var(--t); background-image: repeating-linear-gradient(105deg, rgba(255,255,255,.16) 0 3px, transparent 3px 9px); }
+.vw-top .play { width: 52px; height: 52px; color: rgba(255,255,255,.96); } .vw-top .play path { fill: var(--t); }
+.vw-b { display: grid; gap: 4px; padding: 12px 14px 14px; align-content: start; }
+.vw-b b { line-height: 1.3; } .vw-b small { color: var(--ink-3); }
+.vw-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.vw-chips i { font-size: .72rem; padding: 3px 8px; } .vw-chips i.n { background: var(--paper-2); color: var(--ink-2, var(--ink)); }
+.pop-vid { display: inline-block; margin: 0 0 10px; font-weight: 700; color: var(--terra); text-decoration: none; }
