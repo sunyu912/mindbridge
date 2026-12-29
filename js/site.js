@@ -221,29 +221,33 @@
     return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + places.length + ' places"><rect width="' + W + '" height="' + H + '" rx="24" fill="#14254a"/>' + sky + glow + dots + "</svg>";
   }
 
-  /* A drawn map of China with every place on it (needs data/china-outline.js). */
+  /* A crayon-style map of China with every place on it, in the logo's colours (needs data/china-outline.js). */
   function chinaMap(places) {
     var C = window.MB_CHINA; if (!C) return constellation(places);
     var X = function (lng) { return (lng - C.lon0) * C.k * C.s; }, Y = function (lat) { return (C.lat1 - lat) * C.s; };
-    var col = { shop: "#d9731a", work: "#2f6fd6", edu: "#3f8f4a" }, per = {}, seen = {}, dots = "", shapes = "", labels = "";
+    var RAINBOW = ["#1f5fbf", "#2a9fc9", "#3fa652", "#f2c12e", "#f08a1c", "#e2512b"];   // west → east, as in the logo's arc
+    var per = {}, seen = {}, dots = "", shapes = "", labels = "";
     places.forEach(function (p) { per[p.prov.zh] = (per[p.prov.zh] || 0) + 1; });
-    C.regions.forEach(function (r) {
-      var n = per[r.zh] || 0, fill = n >= 8 ? "#eeb48c" : n >= 4 ? "#f3cdb0" : n ? "#f7e2d0" : "#efe6d4";
-      shapes += '<path d="' + r.d + '" fill="' + fill + '"/>';
+    C.regions.forEach(function (r, i) {
+      var t = Math.max(0, Math.min(.999, (r.x - 150) / 720 + ((i % 3) - 1) * .07)), n = per[r.zh] || 0;
+      shapes += '<path d="' + r.d + '" fill="' + RAINBOW[Math.floor(t * RAINBOW.length)] + '" fill-opacity="' + (n >= 4 ? 1 : n ? .8 : .5) + '"/>';
     });
     places.forEach(function (p) {
       if (!isFinite(p.lat)) return;
       var key = p.city.zh, n = seen[key] = (seen[key] || 0) + 1, a = n * 2.4, r = n === 1 ? 0 : 5 + n * 1.7;   // fan out places sharing a city
-      dots += '<circle cx="' + (X(p.lng) + Math.cos(a) * r).toFixed(1) + '" cy="' + (Y(p.lat) + Math.sin(a) * r).toFixed(1) + '" r="6.4" fill="' + col[p.cat] + '" stroke="#fffdf9" stroke-width="1.8"/>';
+      dots += '<circle cx="' + (X(p.lng) + Math.cos(a) * r).toFixed(1) + '" cy="' + (Y(p.lat) + Math.sin(a) * r).toFixed(1) + '" r="5.6" fill="#fffdf9" stroke="#16306a" stroke-width="2.4"/>';
     });
-    var off = { "北京": [-58, -22], "上海": [30, -6], "福建": [44, 12], "广东": [-46, 62], "香港": [52, 44], "江苏": [44, -20], "浙江": [50, 6], "四川": [-56, 0], "湖南": [-52, 10], "山东": [40, -24], "湖北": [-52, -8] };
+    var off = { "北京": [-62, -24], "上海": [34, -6], "福建": [50, 14], "广东": [-46, 64], "香港": [56, 46], "江苏": [48, -20], "浙江": [54, 8], "四川": [-60, 0], "湖南": [-56, 12], "山东": [44, -26], "湖北": [-56, -8] };
     C.regions.forEach(function (r) {
       var n = per[r.zh] || 0; if (n < 3) return;
       var o = off[r.zh] || [0, -26];
       labels += '<text x="' + (r.x + o[0]).toFixed(0) + '" y="' + (r.y + o[1]).toFixed(0) + '" text-anchor="middle">' + (lang() === "en" ? r.en : r.zh) + " " + n + "</text>";
     });
-    return '<svg viewBox="0 0 1000 ' + C.h + '" role="img" aria-label="' + places.length + ' places"><defs><filter id="cnw" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>' +
-      '<g filter="url(#cnw)" stroke="#3b2f2a" stroke-width="1.5" stroke-linejoin="round">' + shapes + "</g>" + dots + '<g class="cn-lab">' + labels + "</g></svg>";
+    return '<svg viewBox="0 0 1000 ' + C.h + '" role="img" aria-label="' + places.length + ' places"><defs><filter id="cray" x="-3%" y="-3%" width="106%" height="106%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="12" result="rough"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency=".55 .07" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -.35" result="grain"/>' +
+      '<feComposite in="rough" in2="grain" operator="in"/></filter></defs>' +
+      '<g filter="url(#cray)" stroke="#fbf6ea" stroke-width="3.5" stroke-linejoin="round" transform="rotate(-8 500 360)"><g transform="rotate(8 500 360)">' + shapes + "</g></g>" + dots + '<g class="cn-lab">' + labels + "</g></svg>";
   }
 
   /* ---------- reveal ---------- */

@@ -812,7 +812,7 @@ details.fold > summary h2 { font-size: clamp(1.2rem, 2vw, 1.5rem) !important; ma
 .map-pic-nums [data-cat="shop"] b { color: var(--c-shop); } .map-pic-nums [data-cat="work"] b { color: var(--c-work); } .map-pic-nums [data-cat="edu"] b { color: var(--c-edu); }
 .map-pic-nums span { font-weight: 600; color: var(--ink-2); }
 .map-pic-art svg { width: 100%; height: auto; display: block; }
-.map-pic .cn-lab text { font: 700 19px var(--body); fill: #3b2f2a; paint-order: stroke; stroke: #fbf6ea; stroke-width: 5px; stroke-linejoin: round; }
+.map-pic .cn-lab text { font: 700 20px var(--body); fill: #16306a; paint-order: stroke; stroke: #fbf6ea; stroke-width: 5px; stroke-linejoin: round; }
 @media (max-width: 760px) { .map-pic { grid-template-columns: 1fr; } .map-pic-art { order: -1; } .map-pic-nums { grid-auto-flow: column; gap: 18px; } .map-pic-nums div { flex-direction: column; gap: 4px; } }
 html[data-theme="dark"] .map-pic { color: #1d2433; } html[data-theme="dark"] .map-pic-nums span { color: #44506a; }
 
@@ -822,5 +822,14 @@ html[data-theme="dark"] .map-pic { color: #1d2433; } html[data-theme="dark"] .ma
 @media (max-width: 960px) { .tile.t5 { grid-column: span 2; } }
 @media (max-width: 600px) { .tile.t5 { grid-column: span 1; } }
 [data-china-map] svg { width: 100%; height: auto; display: block; }
-[data-china-map] .cn-lab text { font: 700 19px var(--body); fill: #3b2f2a; paint-order: stroke; stroke: #fbf6ea; stroke-width: 5px; stroke-linejoin: round; }
+[data-china-map] .cn-lab text { font: 700 20px var(--body); fill: #16306a; paint-order: stroke; stroke: #fbf6ea; stroke-width: 5px; stroke-linejoin: round; }
 a[data-china-map], div[data-china-map]:not(.map-pic-art) { background: #fbf6ea; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px; display: block; }
+
+/* Home: spectrum radar */
+.radar { margin: 0; }
+.radar svg { width: 100%; height: auto; display: block; max-width: 640px; margin-inline: auto; }
+.radar-lab text { font: 600 19px var(--body); fill: var(--ink); }
+.radar figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; font-weight: 600; margin-top: 6px; }
+.radar figcaption .k { width: 26px; height: 0; border-top: 4px solid #1d3a6e; margin-left: 14px; }
+.radar figcaption .k.b { border-top: 4px dashed #c8612f; }
+.radar figcaption small { flex-basis: 100%; text-align: center; font-weight: 400; color: var(--ink-3); }

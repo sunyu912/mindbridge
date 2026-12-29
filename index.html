@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=16">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 </head>
 <body>
@@ -139,26 +139,10 @@
           <div class="bar"></div><div class="strike"></div>
           <div class="labels"><span><span lang="zh-CN">“轻”</span><span lang="en">“mild”</span></span><span><span lang="zh-CN">“重”</span><span lang="en">“severe”</span></span></div>
         </div>
-        <p class="lede" style="font-size:1.05em"><span lang="zh-CN">它是特征与支持需要的不同组合，能力与困难常常同时存在。</span><span lang="en">It's different combinations of traits and needs — strengths and difficulties side by side.</span></p>
+        <p class="lede" style="font-size:1.05em"><span lang="zh-CN">同样是自闭症，每个人的轮廓都不一样。</span><span lang="en">Same diagnosis, a different shape for every person.</span></p>
         <a class="link-arrow" href="article.html?id=k01"><span lang="zh-CN">阅读《认识自闭症谱系》</span><span lang="en">Read “The spectrum has no single shape”</span></a>
       </div>
-      <div class="profiles reveal" id="profiles">
-        <div class="profile">
-          <div class="profile-head"><b><span lang="zh-CN">一个人可能……</span><span lang="en">One person might…</span></b></div>
-          <div class="trait"><span><span lang="zh-CN">口语表达</span><span lang="en">Spoken language</span></span><div class="track"><div class="fill" data-w="90"></div></div></div>
-          <div class="trait"><span><span lang="zh-CN">应对变化</span><span lang="en">Handling change</span></span><div class="track"><div class="fill s" data-w="85"></div></div></div>
-          <div class="trait"><span><span lang="zh-CN">理解暗示</span><span lang="en">Reading hints</span></span><div class="track"><div class="fill s" data-w="70"></div></div></div>
-          <div class="trait"><span><span lang="zh-CN">感官调节</span><span lang="en">Sensory regulation</span></span><div class="track"><div class="fill s" data-w="80"></div></div></div>
-        </div>
-        <div class="profile">
-          <div class="profile-head"><b><span lang="zh-CN">另一个人可能……</span><span lang="en">Another might…</span></b></div>
-          <div class="trait"><span><span lang="zh-CN">口语表达</span><span lang="en">Spoken language</span></span><div class="track"><div class="fill" data-w="20"></div></div></div>
-          <div class="trait"><span><span lang="zh-CN">文字与设备表达</span><span lang="en">Typing &amp; AAC</span></span><div class="track"><div class="fill" data-w="92"></div></div></div>
-          <div class="trait"><span><span lang="zh-CN">专注与记忆</span><span lang="en">Focus &amp; memory</span></span><div class="track"><div class="fill" data-w="88"></div></div></div>
-          <div class="trait"><span><span lang="zh-CN">应对变化</span><span lang="en">Handling change</span></span><div class="track"><div class="fill s" data-w="40"></div></div></div>
-        </div>
-        <div class="legend"><span><i style="background:var(--indigo)"></i><span lang="zh-CN">优势 / 表达方式</span><span lang="en">Strength / way of expressing</span></span><span><i style="background:var(--terra)"></i><span lang="zh-CN">需要的支持</span><span lang="en">Support needed</span></span></div>
-      </div>
+      <figure class="radar" id="radar" aria-labelledby="radarCap"></figure>
     </div>
   </section>
 
@@ -241,12 +225,39 @@
 
 <footer id="site-footer"></footer>
 
+<script>
+/* "Why it's called a spectrum": two people's profiles on the same six axes. Values are illustrative, not data. */
+(function () {
+  var AX = [{ zh: "口语表达", en: "Spoken language" }, { zh: "文字与设备表达", en: "Typing & AAC" }, { zh: "专注与记忆", en: "Focus & memory" },
+            { zh: "应对变化", en: "Handling change" }, { zh: "感官调节", en: "Sensory regulation" }, { zh: "理解暗示", en: "Reading hints" }];
+  var A = [90, 70, 55, 25, 30, 35], B = [20, 92, 88, 60, 65, 50], cx = 300, cy = 250, R = 170;
+  function pt(i, v) { var a = -Math.PI / 2 + i * Math.PI / 3, r = R * v / 100; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+  function poly(v) { return v.map(function (x, i) { return pt(i, x).map(function (n) { return n.toFixed(1); }).join(","); }).join(" "); }
+  function draw() {
+    var el = document.getElementById("radar"); if (!el) return;
+    var en = document.documentElement.dataset.lang === "en", g = "", lab = "", dots = "";
+    [33, 66, 100].forEach(function (v) { g += '<polygon points="' + poly([v, v, v, v, v, v]) + '" fill="none" stroke="#d9cdb8" stroke-width="1.5"/>'; });
+    AX.forEach(function (x, i) {
+      var e = pt(i, 100), l = pt(i, 122), anchor = Math.abs(l[0] - cx) < 10 ? "middle" : l[0] > cx ? "start" : "end";
+      g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#d9cdb8" stroke-width="1.5"/>';
+      lab += '<text x="' + (l[0] + (anchor === "start" ? -14 : anchor === "end" ? 14 : 0)).toFixed(1) + '" y="' + (l[1] + 6).toFixed(1) + '" text-anchor="' + anchor + '">' + (en ? x.en : x.zh) + "</text>";
+      dots += '<circle cx="' + pt(i, A[i])[0].toFixed(1) + '" cy="' + pt(i, A[i])[1].toFixed(1) + '" r="6" fill="#1d3a6e"/><rect x="' + (pt(i, B[i])[0] - 5.5).toFixed(1) + '" y="' + (pt(i, B[i])[1] - 5.5).toFixed(1) + '" width="11" height="11" fill="#c8612f"/>';
+    });
+    el.innerHTML = '<svg viewBox="0 0 600 500" role="img">' + g +
+      '<polygon points="' + poly(A) + '" fill="#1d3a6e" fill-opacity=".22" stroke="#1d3a6e" stroke-width="4" stroke-linejoin="round"/>' +
+      '<polygon points="' + poly(B) + '" fill="#c8612f" fill-opacity=".22" stroke="#c8612f" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 6"/>' + dots + '<g class="radar-lab">' + lab + "</g></svg>" +
+      '<figcaption id="radarCap"><span class="k a"></span>' + (en ? "One person" : "一个人") + '<span class="k b"></span>' + (en ? "Another person" : "另一个人") + "<small>" + (en ? "Further out = comes more easily · illustration, not data" : "越靠外越轻松 · 示意，非数据") + "</small></figcaption>";
+  }
+  draw(); document.addEventListener("mb:lang", draw);
+})();
+</script>
+
 <script src="data/china-outline.js?v=1"></script>
 <script src="data/map-places.js?v=10"></script>
 <script src="data/articles-knowledge.js?v=4"></script>
 <script src="data/articles-parents.js?v=4"></script>
 <script src="data/articles-news.js?v=4"></script>
-<script src="js/site.js?v=10"></script>
+<script src="js/site.js?v=11"></script>
 <script>
 (function () {
   // dot fields: highlight the "1"
