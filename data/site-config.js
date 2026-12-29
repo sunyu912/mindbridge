@@ -11,6 +11,6 @@
 window.MB_CONFIG = {
   siteUrl: "https://mindbridge-75av.onrender.com",
   tiandituKey: "",
-  formEndpoint: "",
+  formEndpoint: "https://mindbridge-tips.onrender.com/tips",
   formUrl: ""
 };

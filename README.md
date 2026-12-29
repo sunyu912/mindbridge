@@ -22,6 +22,7 @@ python3 -m http.server 8765
 | `suggest.html` | Form for suggesting a place or correcting a listing. Sends only when `formEndpoint` or `formUrl` is set in `data/site-config.js` |
 | `impact.html` + `data/impact.js` | Targets against progress. Counts come from the map data; logged figures (maps handed out, etc.) are entered in `data/impact.js` and show as "not yet counted" while `null` |
 | `print-map.html` + `data/fujian-outline.js` | Printable A4 hand-drawn-style map of Fujian with a QR code per shop |
+| `api/` | Tip collector for `suggest.html`: a small Node service plus Postgres on Render (Blueprint `api/render.yaml`, service `mindbridge-tips`). Read tips at `/tips?key=<ADMIN_KEY>`; the key is in the service's Environment tab on Render |
 | `data/site-config.js` | Site settings: public URL (for QR codes), 天地图 basemap key, form endpoint |
 | `js/basemap.js` | Shared Leaflet basemap and pin helpers (天地图 when a key is set, else OpenStreetMap) |
 | `data/articles-*.js` | All article content: Chinese verbatim from the client documents, plus English translations |
