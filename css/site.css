@@ -877,3 +877,28 @@ html[data-calm="on"] .vc:hover .play { transform: none; }
 .pop-vids .vc-cover { aspect-ratio: 16 / 9; } .pop-vids.n2 .vc-cover { aspect-ratio: 4 / 3; } .pop-vids.n2 .play { width: 40px; height: 40px; }
 .place .pv { font-weight: 700; color: var(--terra); margin-left: 4px; white-space: nowrap; }
 .cat-btn.vid-btn { --cc: var(--terra); }
+
+/* ---------- Phone pass (≤600px): shorter pages, two-up cards, map first ---------- */
+@media (max-width: 600px) {
+  .section { padding-block: 30px; } .section-tight { padding-block: 20px; }
+  .section-head { margin-bottom: 16px; }
+  /* home tiles: one wide tile + a 2×2 of picture tiles */
+  .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 10px; }
+  .tile.t1 { grid-column: 1 / -1; grid-row: auto; min-height: 170px; }
+  .tile.t1 .in { padding: 20px; }
+  .tile.t2, .tile.t3, .tile.t5 { grid-column: span 1; padding: 12px; gap: 4px; }
+  .tile .tile-img, .tile.t5 .tile-img { width: calc(100% + 24px); margin: -12px -12px 6px; aspect-ratio: 4 / 3; }
+  .tile h3 { font-size: 1rem; } .tile.t1 h3 { font-size: 1.4rem; }
+  .tile.t2 .link-arrow, .tile.t3 .link-arrow, .tile.t5 .link-arrow { display: none; }
+  /* article cards two-up: picture + title */
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .a-card .a-body { padding: 10px 11px 12px; gap: 5px; }
+  .a-card h3 { font-size: .95rem; line-height: 1.35; }
+  .a-card .meta { display: none; }
+  .a-card .tag, .a-card .chip { font-size: .7rem; }
+  .numbers { gap: 12px; }
+  .hero .btn-row .btn, .cta-band .btn-row .btn { flex: 1 1 auto; text-align: center; justify-content: center; }
+  .vids .vc:only-child { grid-column: 1 / -1; }
+  .lb { width: 100vw; max-width: 100vw; border-radius: 0; }
+  .lb-foot { padding: 12px 14px; font-size: .92rem; }
+}
