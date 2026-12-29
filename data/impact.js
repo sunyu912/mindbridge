@@ -1,15 +1,18 @@
 /* MindBridge — impact figures that cannot be counted from the map data.
    Fill in real numbers as they are recorded. null = not reported yet: the page then says so
-   and shows the target only. Never enter an estimate. */
+   and shows the target only. Never enter an estimate.
+   sample: true means the numbers below are PLACEHOLDERS: the page then labels every one of them
+   "示例数据 / Sample data". Replace them with real counts and set sample to false. */
 window.MB_IMPACT = {
   updated: "2026-12",
+  sample: true,
   measures: {
     mapsPrinted: null,      // hand-drawn maps printed
-    mapsDistributed: null,  // maps actually handed out or picked up (plan target: 500+)
-    pickupPoints: null,     // shops / community centres that stock the map
+    mapsDistributed: 120,   // maps actually handed out or picked up (plan target: 500+)
+    pickupPoints: 4,        // shops / community centres that stock the map
     shopVisits: null,       // shop visits by the project team for the survey
     tipsReceived: null,     // suggestions and corrections received through the form
-    volunteers: null        // people who have helped check or build the map
+    volunteers: 15          // people who have helped check or build the map
   },
   log: [
     { date: "2025-12", zh: "一则北京义工团体招募自闭症儿童陪伴志愿者的帖子，成为 MindBridge 的起点。", en: "A Beijing volunteer group's call for people to accompany autistic children becomes the starting point for MindBridge." },

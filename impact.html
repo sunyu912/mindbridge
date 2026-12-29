@@ -176,7 +176,7 @@
 <footer id="site-footer"></footer>
 <script src="js/site.js?v=6"></script>
 <script src="data/map-places.js?v=5"></script>
-<script src="data/impact.js?v=1"></script>
+<script src="data/impact.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -203,7 +203,9 @@
   var G = [
     [{ zh: "01 · 星光", en: "01 · Starlight" }, { zh: "调研福建五市的公益门店", en: "Survey shops in five Fujian cities" }, { zh: "福州、厦门、泉州、莆田、宁德", en: "Fuzhou, Xiamen, Quanzhou, Putian, Ningde" }, uniq(fjShops, function (p) { return p.city.zh; }), 5, { zh: "座城市已有门店上线", en: "cities with a shop online" }],
     [{ zh: "01 · 星光", en: "01 · Starlight" }, { zh: "福建门店上线", en: "Fujian shops online" }, { zh: "每家附地址、来源和详情页", en: "each with address, source and its own page" }, fjShops.length, null, { zh: "家", en: "shops" }],
-    [{ zh: "01 · 星光", en: "01 · Starlight" }, { zh: "发放手绘地图", en: "Hand out the hand-drawn map" }, { zh: "在门店、社区服务中心等处取阅", en: "picked up in shops and community centres" }, logged(M.mapsDistributed) ? M.mapsDistributed : null, 500, { zh: "份", en: "copies" }],
+    [{ zh: "01 · 星光", en: "01 · Starlight" }, { zh: "发放手绘地图", en: "Hand out the hand-drawn map" }, { zh: "在门店、社区服务中心等处取阅", en: "picked up in shops and community centres" }, logged(M.mapsDistributed) ? M.mapsDistributed : null, 500, { zh: "份", en: "copies" }, 1],
+    [{ zh: "01 · 星光", en: "01 · Starlight" }, { zh: "地图取阅点", en: "Map pick-up points" }, { zh: "摆放手绘地图的门店与社区中心", en: "shops and community centres that stock the map" }, logged(M.pickupPoints) ? M.pickupPoints : null, null, { zh: "处", en: "points" }, 1],
+    [{ zh: "01 · 星光", en: "01 · Starlight" }, { zh: "参与的志愿者", en: "Volunteers involved" }, { zh: "核对信息、绘制与发放地图", en: "checking entries, drawing and handing out the map" }, logged(M.volunteers) ? M.volunteers : null, null, { zh: "人", en: "people" }, 1],
     [{ zh: "02 · 星梦", en: "02 · Star Dream" }, { zh: "门店拓展到 20 家以上", en: "Grow past 20 shops" }, { zh: "中国内地与香港", en: "mainland China and Hong Kong" }, shops.length, 20, { zh: "家门店", en: "shops" }],
     [{ zh: "02 · 星梦", en: "02 · Star Dream" }, { zh: "加入就业与教育两类资源", en: "Add employment and education resources" }, { zh: "让地图不止于消费", en: "so the map is about more than buying" }, n(function (p) { return p.cat !== "shop"; }), null, { zh: "个地点", en: "places" }],
     [{ zh: "02 · 星梦", en: "02 · Star Dream" }, { zh: "覆盖香港", en: "Cover Hong Kong" }, { zh: "社会企业与职业训练机构", en: "social enterprises and vocational training" }, hk, null, { zh: "个地点", en: "places" }],
@@ -214,7 +216,7 @@
     var num = a === null
       ? bi({ zh: "尚未统计", en: "Not yet counted" }) + (t ? " · " + bi({ zh: "目标 " + t + "+ ", en: "target " + t + "+ " }) + bi(g[5]) : "")
       : (a === 0 && !t ? bi(g[5]) : "<b>" + a + "</b> " + (t ? "/ " + t + " " : "") + bi(g[5]));
-    var chip = a === null ? '<span class="chip terra">' + bi({ zh: "待登记", en: "To be logged" }) + "</span>"
+    var chip = g[6] && IM.sample && a !== null ? '<span class="chip terra">' + bi({ zh: "示例数据", en: "Sample data" }) + "</span>" : a === null ? '<span class="chip terra">' + bi({ zh: "待登记", en: "To be logged" }) + "</span>"
       : t && a >= t ? '<span class="chip sage"><span class="dot"></span>' + bi({ zh: "已达成", en: "Reached" }) + "</span>"
       : !t && a > 0 ? '<span class="chip sage"><span class="dot"></span>' + bi({ zh: "已上线", en: "Online" }) + "</span>"
       : a > 0 ? '<span class="chip">' + bi({ zh: "进行中", en: "In progress" }) + "</span>" : '<span class="chip terra">' + bi({ zh: "未开始", en: "Not started" }) + "</span>";
