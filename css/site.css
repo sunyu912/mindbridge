@@ -293,8 +293,8 @@ a.card:hover, .card.hover:hover { transform: translateY(-4px); box-shadow: var(-
 /* Article card */
 .a-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: var(--radius); overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .a-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
-.a-card .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); position: relative; }
-.a-card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.a-card .thumb { aspect-ratio: 16 / 10; width: 100%; min-height: 0; overflow: hidden; background: var(--paper-2); position: relative; }
+.a-card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .a-card:hover .thumb img { transform: scale(1.04); }
 .a-card .thumb .num { position: absolute; left: 16px; top: 14px; font: 600 .8rem/1 var(--body); color: #fff; background: rgba(20,24,32,.55); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 999px; }
 .a-card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
