@@ -42,8 +42,8 @@
     }
     map.attributionControl.setPrefix(false);
   };
-  MB.pin = function (cat) {
-    return L.divIcon({ html: '<div class="pin ' + cat + '">' + MB.icon(MB.CATS[cat].icon) + "</div>", className: "", iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] });
+  MB.pin = function (cat, video) {
+    return L.divIcon({ html: '<div class="pin ' + cat + (video ? " has-video" : "") + '">' + MB.icon(MB.CATS[cat].icon) + "</div>", className: "", iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] });
   };
   /* how exact a pin is, from place.geo */
   MB.geoLabel = function (p) {

@@ -9,7 +9,8 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var CATS = MB.CATS;
-  var state = { cat: "all", region: "", q: "", sel: null };
+  var state = { cat: "all", region: "", q: "", sel: null, video: false };
+  var hasVideo = function (p) { var m = MB.mediaOf(p.id); return !!(m && (m.videos || []).length); };
   var qs = new URLSearchParams(location.search);
   if (CATS[qs.get("cat")]) state.cat = qs.get("cat");
 
@@ -31,7 +32,7 @@
     $("cats").innerHTML = all + Object.keys(CATS).map(function (k) {
       return '<button type="button" class="cat-btn" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' + icon(CATS[k].icon) + bi(CATS[k]) +
         " <small>" + count(function (p) { return p.cat === k; }) + "</small></button>";
-    }).join("");
+    }).join("") + '<button type="button" class="cat-btn vid-btn" data-video aria-pressed="' + state.video + '">▶ ' + bi({ zh: "有视频", en: "With video" }) + " <small>" + count(hasVideo) + "</small></button>";
   }
   function drawRegions() {
     var seen = {}, list = [];
@@ -49,6 +50,7 @@
     return PLACES.filter(function (p) {
       if (state.cat !== "all" && p.cat !== state.cat) return false;
       if (state.region && p.prov.zh !== state.region) return false;
+      if (state.video && !hasVideo(p)) return false;
       if (!q) return true;
       return [p.name.zh, p.name.en, p.city.zh, p.city.en, p.prov.zh, p.prov.en, p.desc.zh, p.desc.en, p.addr].join(" ").toLowerCase().indexOf(q) > -1;
     });
@@ -63,14 +65,14 @@
     var main = p.link ? ext(p.link, icon("link") + bi(p.cat === "shop" ? { zh: "了解与购买", en: "Visit & buy" } : p.cat === "work" ? { zh: "官方咨询入口", en: "Official contact" } : { zh: "机构官网", en: "Official site" }), "main") : "";
     var nav = MB.navLinks(p);
     var more = '<a class="more" href="place.html?id=' + encodeURIComponent(p.id) + '">' + bi(p.cat === "shop" ? { zh: "详情：能买到什么 →", en: "Details: what to buy →" } : { zh: "查看详情 →", en: "Full details →" }) + "</a>";
-    return '<div class="pop" data-cat="' + p.cat + '">' +
+    return '<div class="pop" data-cat="' + p.cat + '">' + MB.mediaCards(p.id) +
       '<span class="k">' + icon(c.icon) + bi(c) + "</span>" +
       (p.status === "unconfirmed" ? '<span class="wait-tag" style="margin-left:8px">' + bi({ zh: "待复核", en: "To re-check" }) + "</span>" : "") +
       "<h3>" + bi(p.name) + "</h3>" +
       '<p class="where">' + bi(p.city) + (p.addr ? " · " + esc(p.addr) : "") + (p.opened ? " · " + bi({ zh: p.opened + " 开业", en: "opened " + p.opened }) : "") + "</p>" +
       "<p>" + bi(p.desc) + "</p>" +
       (p.phone ? '<p class="where">' + icon("phone", "ph") + " " + ext("tel:" + p.phone.replace(/[^\d+]/g, ""), esc(p.phone)) + "</p>" : "") +
-      '<div class="acts">' + main + nav + "</div>" + (MB.mediaOf(p.id) ? '<a class="pop-vid" href="place.html?id=' + encodeURIComponent(p.id) + '#watch">▶ ' + bi({ zh: "看视频", en: "Watch videos" }) + "</a>" : "") + MB.social(p.name.zh) + more +
+      '<div class="acts">' + main + nav + "</div>" + (!hasVideo(p) && MB.mediaOf(p.id) ? '<a class="pop-vid" href="place.html?id=' + encodeURIComponent(p.id) + '#watch">▶ ' + bi({ zh: "看视频", en: "Watch videos" }) + "</a>" : "") + MB.social(p.name.zh) + more +
       '<p class="src">' + bi({ zh: "来源：", en: "Source: " }) + (p.src && p.src.url ? ext(p.src.url, esc(p.src.name || p.src.url)) : "") + "</p></div>";
   }
 
@@ -90,7 +92,7 @@
   PLACES.forEach(function (p) {
     var m = L.marker([p.lat, p.lng], {
       title: p.name.zh, alt: p.name.zh + " " + p.name.en, keyboard: true,
-      icon: MB.pin(p.cat)
+      icon: MB.pin(p.cat, hasVideo(p))
     });
     m.bindPopup(function () { return popup(p); }, { maxWidth: 340, autoPanPadding: [24, 24] });
     m.on("popupopen", function () { mark(p.id, false); });
@@ -122,7 +124,7 @@
       '<div class="map-count">' + bi({ zh: "显示 " + list.length + " / " + PLACES.length + " 个地点", en: "Showing " + list.length + " of " + PLACES.length + " places" }) + "</div>" +
       (list.length ? list.map(function (p) {
         return '<button type="button" class="place" data-id="' + p.id + '" data-cat="' + p.cat + '" aria-current="' + (state.sel === p.id) + '"><i></i><span><strong>' + bi(p.name) +
-          "</strong><em>" + bi(p.city) + " · " + bi(CATS[p.cat]) + "</em></span></button>";
+          "</strong><em>" + bi(p.city) + " · " + bi(CATS[p.cat]) + (hasVideo(p) ? ' <b class="pv">▶ ' + bi({ zh: "视频", en: "video" }) + "</b>" : "") + "</em></span></button>";
       }).join("") : '<p class="map-empty">' + bi({ zh: "没有符合条件的地点。换个关键词，或查看全部地区。", en: "Nothing matches. Try another word, or show all regions." }) + "</p>");
     if (fit !== false && list.length) {
       var b = L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
@@ -132,6 +134,7 @@
 
   /* ---------- events ---------- */
   $("cats").addEventListener("click", function (e) {
+    var v = e.target.closest("[data-video]"); if (v) { state.video = !state.video; drawCats(); map.closePopup(); render(); return; }
     var b = e.target.closest("[data-cat]"); if (!b) return;
     state.cat = b.dataset.cat; drawCats(); map.closePopup(); render();
   });

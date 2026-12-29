@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="js/vendor/markercluster/MarkerCluster.css">
-<link rel="stylesheet" href="css/site.css?v=18">
+<link rel="stylesheet" href="css/site.css?v=19">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 <style>
   .map-hero { padding: clamp(48px, 7vw, 88px) 0 clamp(28px, 4vw, 44px); }
@@ -104,6 +104,12 @@
   .chan span.d { display: none; }
   .chan { padding: 12px 14px !important; }
   .map-shell { grid-template-columns: 320px 1fr; }
+  .map-top { padding: 18px 0 14px; }
+  .map-top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+  .map-top h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; }
+  .map-top-n { margin: 0; color: var(--ink-2); } .map-top-n b { color: var(--ink); font-size: 1.1em; }
+  .map-top-links { margin-left: auto; display: flex; gap: 16px; font-size: .92rem; } .map-top-links a { color: var(--ink-2); }
+  @media (min-width: 901px) { .map-shell { height: calc(100vh - 215px); min-height: 520px; } }
   .pop .soc { margin: 0 0 10px; } .pop .soc a { padding: 4px 11px; font-size: .8em; }
   .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
   .checklist li { padding: 14px 0 14px 34px; border-top: 1px solid var(--line); position: relative; color: var(--ink-2); }
@@ -116,26 +122,11 @@
 <main id="main">
 
   <!-- ============ HERO ============ -->
-  <section class="map-hero">
-    <div class="wrap map-hero-grid">
-      <div class="reveal">
-        <span class="eyebrow"><span lang="zh-CN">星光地图 · 公益商业生态圈</span><span lang="en">Starlight Map · inclusive ecosystem</span></span>
-        <h1><span lang="zh-CN">星光地图</span><span lang="en">Starlight Map</span></h1>
-        <p class="lede"><span lang="zh-CN">买一杯咖啡，联系一家企业，找到一所学校。</span><span lang="en">Buy a coffee. Reach an employer. Find a school.</span></p>
-        <div class="btn-row mt-2">
-          <a class="btn btn-terra" href="#explore"><span lang="zh-CN">打开地图</span><span lang="en">Open the map</span></a>
-          <a class="btn btn-ghost" href="suggest.html"><span lang="zh-CN">推荐一个地点</span><span lang="en">Suggest a place</span></a>
-          <a class="btn btn-ghost" href="print-map.html"><span lang="zh-CN">打印手绘地图</span><span lang="en">Printable map</span></a>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="tally" aria-live="polite">
-          <div><b id="nPlaces">–</b><span><span lang="zh-CN">个地点</span><span lang="en">places</span></span></div>
-          <div><b id="nCities">–</b><span><span lang="zh-CN">座城市</span><span lang="en">cities</span></span></div>
-          <div><b id="nProv">–</b><span><span lang="zh-CN">个省级地区</span><span lang="en">provinces &amp; regions</span></span></div>
-        </div>
-        <p class="tally-note"><span lang="zh-CN">每个地点附公开来源 · 核验于 <span data-checked></span></span><span lang="en">Every place cites a public source · checked <span data-checked></span></span></p>
-      </div>
+  <section class="map-top">
+    <div class="wrap">
+      <h1><span lang="zh-CN">星光地图</span><span lang="en">Starlight Map</span></h1>
+      <p class="map-top-n" aria-live="polite"><b id="nPlaces">–</b> <span lang="zh-CN">个地点</span><span lang="en">places</span> · <b id="nCities">–</b> <span lang="zh-CN">座城市</span><span lang="en">cities</span> · <b id="nProv">–</b> <span lang="zh-CN">个省级地区</span><span lang="en">regions</span></p>
+      <span class="map-top-links"><a href="suggest.html"><span lang="zh-CN">推荐地点</span><span lang="en">Suggest a place</span></a><a href="print-map.html"><span lang="zh-CN">打印地图</span><span lang="en">Print</span></a></span>
     </div>
   </section>
 
@@ -155,6 +146,7 @@
       <div class="note-box mt-2"><span data-icon="info"></span><div>
         <p><span lang="zh-CN">出发前请先确认营业时间。位置为大致位置；收录不代表背书。</span><span lang="en">Check opening hours before you go. Pins are approximate; a listing is not an endorsement.</span></p>
       </div></div>
+      <p class="tally-note" style="margin-top:12px"><span lang="zh-CN">每个地点附公开来源 · 核验于 <span data-checked></span></span><span lang="en">Every place cites a public source · checked <span data-checked></span></span></p>
     </div>
   </section>
 
@@ -254,13 +246,13 @@
 </main>
 
 <footer id="site-footer"></footer>
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=15"></script>
 <script src="js/vendor/leaflet/leaflet.js"></script>
 <script src="js/vendor/markercluster/leaflet.markercluster.js"></script>
 <script src="data/site-config.js?v=1"></script>
 <script src="data/map-places.js?v=10"></script>
 <script src="data/media.js?v=2"></script>
-<script src="js/basemap.js?v=2"></script>
-<script src="js/map.js?v=5"></script>
+<script src="js/basemap.js?v=3"></script>
+<script src="js/map.js?v=6"></script>
 </body>
 </html>

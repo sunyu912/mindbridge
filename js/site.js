@@ -246,6 +246,11 @@
     });
     return play.concat(out, acc).join("");
   }
+  // compact cards for a map popup
+  function mediaCards(id) {
+    var m = mediaOf(id), p = (window.MB_PLACES || []).filter(function (x) { return x.id === id; })[0];
+    return m && p && (m.videos || []).length ? '<div class="vids pop-vids n' + Math.min(m.videos.length, 2) + '">' + m.videos.slice(0, 2).map(function (v) { return vcard(v, p, false); }).join("") + "</div>" : "";
+  }
   /* lightbox player */
   var box;
   function closeBox() { if (!box) return; box.querySelector(".lb-media").innerHTML = ""; box.close ? box.close() : box.removeAttribute("open"); }
@@ -451,7 +456,7 @@
     if (doc.dataset.calm === "on") document.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); });
   }
 
-  window.MB = { media: media, mediaOf: mediaOf, social: social, bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
+  window.MB = { media: media, mediaCards: mediaCards, mediaOf: mediaOf, social: social, bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 
