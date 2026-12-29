@@ -31,6 +31,8 @@ window.MB_MEDIA = {
     { p: "channels", name: "君爱公益" }, { p: "douyin", name: "君爱公益" }, { p: "gzh", name: "君爱公益" }] },
   "shenzhen-xihaner-carwash": { cover: "carwash", videos: [
     { url: "https://www.news.cn/politics/20260214/dc10126a936540c5ae84fcd5aa05637a/c.html", mp4: "https://vodpub6.v.news.cn/yqfbzx-original/20260214/202602145a88f10658e746628d1f7f0deb4b2e77_4e34bef16af446c9a1b1978452644dc8.mp4", poster: "https://vodpub6.v.news.cn/yqfbzx-original/20260214/image/a952d854-0cbe-41ce-a854-7debcc7b00cc.jpg", title: "10年洗了10多万台车，这群“喜憨儿”收获自信和尊严", outlet: "新华社", date: "2026-02" },
+    { url: "https://www.douyin.com/video/7071162978711686413", dy: "7071162978711686413", title: "四年前催泪全网的他们，如今怎么样了", outlet: "抖音 · 二更", date: "2022-03" },
+    { url: "https://www.douyin.com/video/7301594597837327657", dy: "7301594597837327657", title: "16位喜憨儿当洗车工，被央视点名表扬", outlet: "抖音 · 贵州省残联", date: "2023-11" },
     { url: "https://tv.cctv.cn/2024/07/02/VIDE9HirQZiOZlvOW4hZmQY1240702.shtml", title: "《24小时》遇见你：“喜憨儿”洗车行", outlet: "CCTV", date: "2024-07" }] },
   "guangzhou-xiafeng-xinghe": { videos: [
     { url: "https://www.gzwxb.gov.cn/context/contextId/216063", mp4: "https://cms.gzwxb.gov.cn/netcom/ueditor-file///video/20260518/1779093003155024643.mp4", title: "广州这家咖啡馆，为“星青年”打造社会融入场景", outlet: "广州日报", date: "2026-05" }] },

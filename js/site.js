@@ -222,7 +222,7 @@
   }
   /* One video card. Plays in a lightbox when the outlet allows it (mp4 / YouTube / Bilibili); otherwise opens the original page. */
   function vcard(v, p, onWall) {
-    var m = mediaOf(p.id) || {}, kind = v.mp4 ? "mp4" : v.yt ? "yt" : v.bv ? "bv" : "", src = v.mp4 || v.yt || v.bv || "";
+    var m = mediaOf(p.id) || {}, kind = v.mp4 ? "mp4" : v.yt ? "yt" : v.bv ? "bv" : v.dy ? (v.wide ? "dyw" : "dy") : "", src = v.mp4 || v.yt || v.bv || v.dy || "";
     var pic = v.poster || (v.yt ? "https://i.ytimg.com/vi/" + v.yt + "/hqdefault.jpg" : "");
     var inner = pic ? '<img loading="lazy" alt="" src="' + esc(pic) + '" onerror="this.remove()">' : v.mp4 ? '<video muted playsinline preload="metadata" tabindex="-1" src="' + esc(v.mp4) + '#t=5"></video>' : "";
     return '<a class="vc" href="' + esc(v.url) + '" target="_blank" rel="noopener"' + (kind ? ' data-play="' + kind + '" data-src="' + esc(src) + '"' : "") + ' data-title="' + esc(v.title) + '" data-outlet="' + esc(v.outlet) + '" data-place="' + (onWall ? esc(p.id) : "") + '">' +
@@ -240,7 +240,7 @@
     var seen = {}, play = [], out = [], acc = [];
     places.forEach(function (p) {
       var m = mediaOf(p.id); if (!m) return;
-      (m.videos || []).forEach(function (v) { if (seen[v.url]) return; seen[v.url] = 1; (v.mp4 || v.yt || v.bv ? play : out).push(vcard(v, p, true)); });
+      (m.videos || []).forEach(function (v) { if (seen[v.url]) return; seen[v.url] = 1; (v.mp4 || v.yt || v.bv || v.dy ? play : out).push(vcard(v, p, true)); });
       if (!(m.videos || []).length) acc.push('<a class="vc" href="place.html?id=' + encodeURIComponent(p.id) + '#watch"><span class="vc-cover" style="background-image:url(assets/cover-' + (m.cover || "cafe") + '.jpg)"><em>' +
         m.accounts.map(function (a) { return bi(MEDIA_P[a.p] || {}); }).join(" · ") + '</em></span><span class="vc-b"><b>' + bi(p.name) + "</b><small>" + bi(p.city) + "</small></span></a>");
     });
@@ -266,7 +266,8 @@
     if (k === "mp4") {
       mEl.innerHTML = '<video controls autoplay playsinline src="' + esc(src) + '"></video>';
       mEl.firstChild.addEventListener("error", function () { mEl.innerHTML = '<p class="lb-err">' + bi({ zh: "这里播放不了，请打开原视频：", en: "Can't play here — open the original: " }) + orig + "</p>"; });
-    } else mEl.innerHTML = '<iframe allow="autoplay; fullscreen; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="' + (k === "yt" ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(src) + "?autoplay=1&rel=0" : "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(src) + "&autoplay=1") + '"></iframe>';
+    } else mEl.innerHTML = '<iframe allow="autoplay; fullscreen; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="' + (k === "yt" ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(src) + "?autoplay=1&rel=0" : k.indexOf("dy") === 0 ? "https://open.douyin.com/player/video?vid=" + encodeURIComponent(src) + "&autoplay=1" : "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(src) + "&autoplay=1") + '"></iframe>';
+    box.classList.toggle("tall", k === "dy");
     box.querySelector(".lb-foot b").textContent = a.dataset.title;
     box.querySelector(".lb-links").innerHTML = (a.dataset.place ? '<a class="go" href="place.html?id=' + encodeURIComponent(a.dataset.place) + '">' + bi({ zh: "去这家店 →", en: "Visit this shop →" }) + "</a>" : "") + orig;
     box.showModal ? box.showModal() : box.setAttribute("open", "");

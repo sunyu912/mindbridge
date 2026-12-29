@@ -4,9 +4,9 @@
    ========================================================= */
 
 /* 阿里巴巴普惠体 2.0 — subset to the characters this site uses (tools/subset_font.py), self-hosted. */
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2?v=2") format("woff2"); }
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2?v=2") format("woff2"); }
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2?v=2") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2?v=3") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2?v=3") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2?v=3") format("woff2"); }
 
 :root {
   --paper: #fbf7f0;
@@ -860,6 +860,8 @@ html[data-calm="on"] .vc:hover .play { transform: none; }
 .lb { border: 0; padding: 0; border-radius: 16px; overflow: hidden; width: min(960px, 94vw); background: #0d1424; color: #fff; }
 .lb::backdrop { background: rgba(8,12,24,.82); }
 .lb-media { aspect-ratio: 16 / 9; background: #000; display: grid; place-items: center; }
+.lb.tall { width: min(430px, 100vw, 41.6vh); }
+.lb.tall .lb-media { aspect-ratio: 9 / 16; max-height: 74vh; width: 100%; }
 .lb-media video, .lb-media iframe { width: 100%; height: 100%; border: 0; display: block; }
 .lb-err { padding: 24px; text-align: center; } .lb-err a { color: #ffb37a; }
 .lb-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; padding: 14px 18px; }
