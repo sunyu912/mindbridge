@@ -220,23 +220,56 @@
     // 视频号 / 公众号 have no web address: copy the name, then search inside the app
     return '<button type="button" class="acct" data-copy="' + esc(a.name) + '" data-app-zh="' + esc((P.app || P).zh) + '" data-app-en="' + esc((P.app || P).en) + '">' + inner + '<em>' + bi({ zh: "复制", en: "Copy" }) + "</em></button>";
   }
-  function vid(v) {
-    return '<a class="vid" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + PLAY + "<span><b>" + esc(v.title) + "</b><small>" + esc(v.outlet) + (v.date ? " · " + esc(v.date) : "") + "</small></span></a>";
+  /* One video card. Plays in a lightbox when the outlet allows it (mp4 / YouTube / Bilibili); otherwise opens the original page. */
+  function vcard(v, p, onWall) {
+    var m = mediaOf(p.id) || {}, kind = v.mp4 ? "mp4" : v.yt ? "yt" : v.bv ? "bv" : "", src = v.mp4 || v.yt || v.bv || "";
+    var pic = v.poster || (v.yt ? "https://i.ytimg.com/vi/" + v.yt + "/hqdefault.jpg" : "");
+    var inner = pic ? '<img loading="lazy" alt="" src="' + esc(pic) + '" onerror="this.remove()">' : v.mp4 ? '<video muted playsinline preload="metadata" tabindex="-1" src="' + esc(v.mp4) + '#t=5"></video>' : "";
+    return '<a class="vc" href="' + esc(v.url) + '" target="_blank" rel="noopener"' + (kind ? ' data-play="' + kind + '" data-src="' + esc(src) + '"' : "") + ' data-title="' + esc(v.title) + '" data-outlet="' + esc(v.outlet) + '" data-place="' + (onWall ? esc(p.id) : "") + '">' +
+      '<span class="vc-cover" style="background-image:url(assets/cover-' + (m.cover || "cafe") + '.jpg)">' + inner + PLAY + (kind ? "" : '<em>' + esc(v.outlet) + " ↗</em>") + "</span>" +
+      '<span class="vc-b"><b>' + (onWall ? bi(p.name) : esc(v.title)) + "</b><small>" + (onWall ? bi(p.city) + " · " : "") + esc(v.outlet) + (v.date ? " · " + esc(v.date) : "") + "</small></span></a>";
   }
   function media(id) {
     var m = mediaOf(id); if (!m) return "";
+    var p = (window.MB_PLACES || []).filter(function (x) { return x.id === id; })[0];
     return '<div class="media" id="watch"><h2>' + PLAY + bi({ zh: "看视频", en: "Watch" }) + "</h2>" +
-      ((m.accounts || []).length ? '<div class="accts">' + m.accounts.map(acct).join("") + "</div>" : "") +
-      ((m.videos || []).length ? '<div class="vids">' + m.videos.map(vid).join("") + "</div>" : "") + "</div>";
+      ((m.videos || []).length && p ? '<div class="vids">' + m.videos.map(function (v) { return vcard(v, p, false); }).join("") + "</div>" : "") +
+      ((m.accounts || []).length ? '<div class="accts">' + m.accounts.map(acct).join("") + "</div>" : "") + "</div>";
   }
   function videoWall(places) {
-    var tint = ["#1f5fbf", "#2a9fc9", "#3fa652", "#f2c12e", "#f08a1c", "#e2512b"];
-    return places.filter(function (p) { return mediaOf(p.id); }).map(function (p, i) {
-      var m = mediaOf(p.id), seen = {}, chips = (m.accounts || []).filter(function (a) { return !seen[a.p] && (seen[a.p] = 1); }).map(function (a) { var P = MEDIA_P[a.p] || {}; return '<i style="background:' + (P.c || "#555") + '">' + bi(P) + "</i>"; }).join("");
-      if ((m.videos || []).length) chips += '<i class="n">' + m.videos.length + " " + bi({ zh: "条报道", en: m.videos.length > 1 ? "reports" : "report" }) + "</i>";
-      return '<a class="vw" href="place.html?id=' + encodeURIComponent(p.id) + '#watch"><span class="vw-top" style="--t:' + tint[i % tint.length] + '">' + PLAY + '</span><span class="vw-b"><b>' + bi(p.name) + "</b><small>" + bi(p.city) + '</small><span class="vw-chips">' + chips + "</span></span></a>";
-    }).join("");
+    var seen = {}, play = [], out = [], acc = [];
+    places.forEach(function (p) {
+      var m = mediaOf(p.id); if (!m) return;
+      (m.videos || []).forEach(function (v) { if (seen[v.url]) return; seen[v.url] = 1; (v.mp4 || v.yt || v.bv ? play : out).push(vcard(v, p, true)); });
+      if (!(m.videos || []).length) acc.push('<a class="vc" href="place.html?id=' + encodeURIComponent(p.id) + '#watch"><span class="vc-cover" style="background-image:url(assets/cover-' + (m.cover || "cafe") + '.jpg)"><em>' +
+        m.accounts.map(function (a) { return bi(MEDIA_P[a.p] || {}); }).join(" · ") + '</em></span><span class="vc-b"><b>' + bi(p.name) + "</b><small>" + bi(p.city) + "</small></span></a>");
+    });
+    return play.concat(out, acc).join("");
   }
+  /* lightbox player */
+  var box;
+  function closeBox() { if (!box) return; box.querySelector(".lb-media").innerHTML = ""; box.close ? box.close() : box.removeAttribute("open"); }
+  function openBox(a) {
+    if (!box) {
+      box = document.createElement("dialog"); box.className = "lb";
+      box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">×</button><div class="lb-media"></div><div class="lb-foot"><b></b><span class="lb-links"></span></div>';
+      document.body.appendChild(box);
+      box.addEventListener("click", function (e) { if (e.target === box || e.target.closest(".lb-x")) closeBox(); });
+      box.addEventListener("close", function () { if (!box.open) box.querySelector(".lb-media").innerHTML = ""; });   // Esc key; skip if already reopened
+    }
+    var k = a.dataset.play, src = a.dataset.src, mEl = box.querySelector(".lb-media"), orig = '<a href="' + esc(a.href) + '" target="_blank" rel="noopener">' + esc(a.dataset.outlet) + " ↗</a>";
+    if (k === "mp4") {
+      mEl.innerHTML = '<video controls autoplay playsinline src="' + esc(src) + '"></video>';
+      mEl.firstChild.addEventListener("error", function () { mEl.innerHTML = '<p class="lb-err">' + bi({ zh: "这里播放不了，请打开原视频：", en: "Can't play here — open the original: " }) + orig + "</p>"; });
+    } else mEl.innerHTML = '<iframe allow="autoplay; fullscreen; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="' + (k === "yt" ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(src) + "?autoplay=1&rel=0" : "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(src) + "&autoplay=1") + '"></iframe>';
+    box.querySelector(".lb-foot b").textContent = a.dataset.title;
+    box.querySelector(".lb-links").innerHTML = (a.dataset.place ? '<a class="go" href="place.html?id=' + encodeURIComponent(a.dataset.place) + '">' + bi({ zh: "去这家店 →", en: "Visit this shop →" }) + "</a>" : "") + orig;
+    box.showModal ? box.showModal() : box.setAttribute("open", "");
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-play]"); if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); openBox(a);
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;
     var done = function () {
