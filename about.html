@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=10">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 <style>
   .subnav { position: sticky; top: 72px; z-index: 40; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -59,7 +59,7 @@
     <div class="wrap page-hero-grid">
       <div class="reveal">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><span lang="zh-CN">首页</span><span lang="en">Home</span></a><span aria-hidden="true">/</span><span><span lang="zh-CN">关于项目</span><span lang="en">About</span></span></nav>
-        <h1><span lang="zh-CN">一个由学生发起、边界清楚的社群项目</span><span lang="en">A student-led community project with clear boundaries</span></h1>
+        <h1><span lang="zh-CN">关于 MindBridge</span><span lang="en">About MindBridge</span></h1>
         <p class="lede"><span lang="zh-CN">基于可信公共资料的科普与资源导航，关注自闭症人士在教育、社区和就业中的真实需要。</span><span lang="en">Plain-language information and resource navigation, built on trusted public sources, for autistic people's real needs at school, in the community and at work.</span></p>
         <p class="muted" style="max-width:38em"><span lang="zh-CN">我们不提供医疗诊断、治疗方案或紧急服务。</span><span lang="en">We don't provide medical diagnosis, treatment plans or emergency services.</span></p>
         <div class="btn-row mt-2">
@@ -89,7 +89,7 @@
     <div class="wrap split" style="grid-template-columns:.8fr 1.2fr;align-items:center">
       <div class="reveal">
         <span class="eyebrow"><span lang="zh-CN">发起人介绍</span><span lang="en">Meet the founder</span></span>
-        <h2 class="mt-1" style="font-size:clamp(1.8rem,3.6vw,2.6rem)"><span lang="zh-CN">用自己能做到的方式，搭一座桥</span><span lang="en">Building a bridge, one doable step at a time</span></h2>
+        <h2 class="mt-1" style="font-size:clamp(1.8rem,3.6vw,2.6rem)"><span lang="zh-CN">我们做什么</span><span lang="en">What we do</span></h2>
         <div class="btn-row mt-2">
           <span class="chip"><span data-icon="school"></span><span lang="zh-CN">美国高中生发起</span><span lang="en">Started by a U.S. high-schooler</span></span>
           <span class="chip sage"><span data-icon="shield"></span><span lang="zh-CN">成人指导人审核</span><span lang="en">Adult-advisor reviewed</span></span>
@@ -114,7 +114,7 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow"><span lang="zh-CN">项目起点</span><span lang="en">Where it began</span></span>
-        <h2><span lang="zh-CN">从一则招募帖，到一张地图</span><span lang="en">From one post to one map</span></h2>
+        <h2><span lang="zh-CN">起点</span><span lang="en">Where it started</span></h2>
       </div>
       <div class="origin-steps">
         <a class="ostep reveal" href="https://www.xiaohongshu.com/discovery/item/694a4aff000000000d03a19e?xsec_source=app_share&amp;xsec_token=CBZnksRhoROKRw1MWBSfBU9R2Z5luYlWLSOSwHapahgz8%3D" target="_blank" rel="noopener" style="--oc:#ff2442">
@@ -157,7 +157,7 @@
     <div class="wrap split">
       <div class="reveal">
         <span class="eyebrow"><span lang="zh-CN">我们的工作方式</span><span lang="en">How we work</span></span>
-        <h2 class="mt-1" style="font-size:clamp(1.7rem,3.2vw,2.3rem)"><span lang="zh-CN">五条我们自己遵守的规则</span><span lang="en">Five rules we hold ourselves to</span></h2>
+        <h2 class="mt-1" style="font-size:clamp(1.7rem,3.2vw,2.3rem)"><span lang="zh-CN">五条规则</span><span lang="en">Five rules</span></h2>
         <div class="steps mt-2">
           <div class="step"><div><h4><span lang="zh-CN">引用原始资料</span><span lang="en">Cite original sources</span></h4><p><span lang="zh-CN">引用官方和可信原始资料，保留链接与更新日期。</span><span lang="en">Official and trusted sources, with link and update date.</span></p></div></div>
           <div class="step"><div><h4><span lang="zh-CN">邀请本人参与</span><span lang="en">Ask the people it's about</span></h4><p><span lang="zh-CN">请自闭症人士和家庭审阅与其生活相关的内容。</span><span lang="en">Autistic people and families review content about their lives.</span></p></div></div>
@@ -236,11 +236,11 @@
   </section>
 
   <!-- ============ SAFETY & PRIVACY ============ -->
-  <section class="section" id="safety">
+  <section class="section" id="safety" data-fold>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow"><span lang="zh-CN">全站安全与隐私</span><span lang="en">Safety &amp; privacy</span></span>
-        <h2><span lang="zh-CN">我们能做什么、不能做什么，都写在这里</span><span lang="en">What we can and can't do — all in one place</span></h2>
+        <h2><span lang="zh-CN">能做与不能做</span><span lang="en">What we do and don’t do</span></h2>
         <p class="lede"><span lang="zh-CN">适用于全站。正式隐私政策将经熟悉相关法律的成人复核后发布。</span><span lang="en">These apply site-wide. A full privacy policy will follow after review by an adult familiar with the law.</span></p>
       </div>
 
@@ -295,11 +295,11 @@
   </section>
 
   <!-- ============ ACCESSIBILITY ============ -->
-  <section class="section bg-2" style="padding-top:clamp(56px,7vw,96px)">
+  <section class="section bg-2" data-fold>
     <div class="wrap split wide-left" style="align-items:center">
       <div class="reveal">
         <span class="eyebrow"><span lang="zh-CN">网站无障碍要求</span><span lang="en">Accessibility commitments</span></span>
-        <h2 class="mt-1" style="font-size:clamp(1.7rem,3.2vw,2.3rem)"><span lang="zh-CN">每个页面都按这七条来检查</span><span lang="en">Every page is checked against these seven points</span></h2>
+        <h2 class="mt-1" style="font-size:clamp(1.7rem,3.2vw,2.3rem)"><span lang="zh-CN">七条页面标准</span><span lang="en">Seven page standards</span></h2>
         <ul class="checks mt-2">
           <li><span><span lang="zh-CN">保持页面结构和导航一致，标题说明页面目的。</span><span lang="en">Keep page structure and navigation consistent, with headings that say what each page is for.</span></span></li>
           <li><span><span lang="zh-CN">使用清楚、具体、容易理解的语言，并解释缩写。</span><span lang="en">Use clear, concrete, easy-to-understand language, and explain abbreviations.</span></span></li>
@@ -320,11 +320,11 @@
   </section>
 
   <!-- ============ SOURCES ============ -->
-  <section class="section" id="sources">
+  <section class="section" id="sources" data-fold>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow"><span lang="zh-CN">资料来源与更新规则</span><span lang="en">Sources &amp; update rules</span></span>
-        <h2><span lang="zh-CN">我们从哪里找资料，又怎样保持更新</span><span lang="en">Where our information comes from — and how we keep it current</span></h2>
+        <h2><span lang="zh-CN">资料来源</span><span lang="en">Sources</span></h2>
         <p class="lede"><span lang="zh-CN">优先链接原始机构，并标明核验日期。</span><span lang="en">We link to the original organisation and note when we last checked.</span></p>
       </div>
 
@@ -389,7 +389,7 @@
     <div class="wrap">
       <div class="reveal" style="max-width:46em">
         <span class="eyebrow"><span lang="zh-CN">联系信息</span><span lang="en">Contact</span></span>
-        <h2 class="mt-1" style="font-size:clamp(1.8rem,3.6vw,2.6rem)"><span lang="zh-CN">有问题、发现错误，或想一起参与？</span><span lang="en">A question, a correction, or want to get involved?</span></h2>
+        <h2 class="mt-1" style="font-size:clamp(1.8rem,3.6vw,2.6rem)"><span lang="zh-CN">联系我们</span><span lang="en">Contact</span></h2>
         <p class="lede mt-2" style="font-size:1.05em"><span lang="zh-CN">咨询和纠错请用公开邮箱；订单问题请联系商品页所列销售方；涉及隐私、儿童安全或紧急风险，请同时联系成人指导人或当地紧急服务。</span><span lang="en">Questions and corrections: public email. Orders: the seller on the product page. Privacy, child safety or urgent risk: also contact our adult advisor or local emergency services.</span></p>
       </div>
     </div>
@@ -400,7 +400,7 @@
     <div class="wrap">
       <div class="cta-band reveal">
         <div>
-          <h2><span lang="zh-CN">从一件具体的小事开始</span><span lang="en">Start with one small, concrete thing</span></h2>
+          <h2><span lang="zh-CN">从这里开始</span><span lang="en">Start here</span></h2>
           <p><span lang="zh-CN">核验资料、改善网页、协助活动——均有成人监督。</span><span lang="en">Check a fact, improve a page, help at an event — with adult supervision.</span></p>
         </div>
         <div class="btn-row" style="justify-content:flex-end">
@@ -418,7 +418,7 @@
 <script src="data/articles-knowledge.js?v=4"></script>
 <script src="data/articles-parents.js?v=4"></script>
 <script src="data/articles-news.js?v=4"></script>
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 <script>
 (function () {
   // highlight the in-page nav pill for the section being read

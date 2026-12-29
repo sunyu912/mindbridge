@@ -339,3 +339,25 @@
   window.MB = { social: social, bi: bi, t: t, esc: esc, lang: lang, setLang: setLang, icon: icon, articles: articles, find: find, card: card, row: row, feature: feature, minsLabel: minsLabel, reveal: reveal, store: store };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* Folded sections: <section data-fold> shows only its heading until opened (long policy text on About). */
+(function () {
+  function fold() {
+    document.querySelectorAll("section[data-fold]").forEach(function (sec) {
+      var wrap = sec.querySelector(".wrap"), h2 = wrap && wrap.querySelector("h2");
+      if (!h2 || wrap.querySelector(":scope > details.fold")) return;
+      var d = document.createElement("details"), sum = document.createElement("summary");
+      d.className = "fold"; sum.appendChild(h2);
+      var head = wrap.querySelector(".section-head");
+      Array.prototype.slice.call(wrap.childNodes).forEach(function (n) { if (n !== head) d.appendChild(n); });
+      if (head) head.remove();
+      d.insertBefore(sum, d.firstChild); wrap.appendChild(d);
+      if (sec.id && (location.hash === "#" + sec.id || sec.querySelector(location.hash || "#__none"))) d.open = true;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fold); else fold();
+  window.addEventListener("hashchange", function () {
+    var t = location.hash && document.querySelector(location.hash), s = t && t.closest("section[data-fold]"), d = s && s.querySelector("details.fold");
+    if (d) { d.open = true; t.scrollIntoView(); }
+  });
+})();

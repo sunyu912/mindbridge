@@ -751,3 +751,48 @@ html[data-calm="on"] [data-constellation] .tw { animation: none; }
 .star-legend svg { display: none; }
 .map-teaser .star-legend a { grid-template-columns: none; padding: 8px 14px; border-radius: 999px; }
 .map-teaser h2 { margin-bottom: 4px; }
+
+/* =========================================================
+   Plain pass (2026-12): fewer words, fewer effects.
+   One heading per section, pictures and titles on cards, no scroll or hover theatrics.
+   ========================================================= */
+:root { --radius: 10px; --radius-lg: 14px; --shadow: 0 1px 2px rgba(29,36,51,.06); --shadow-lg: 0 1px 3px rgba(29,36,51,.10); }
+.section { padding: clamp(44px, 6vw, 80px) 0; }
+.section-head { margin-bottom: clamp(20px, 3vw, 32px); gap: 8px; }
+.section-head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: 0; }
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 14px; }
+
+/* the small label above every heading, and the paragraph under it */
+.eyebrow, .section-head .lede, .section-head > p, .section-head > div > p { display: none !important; }
+
+/* no fade-in on scroll, no lift / zoom on hover */
+.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+.btn:hover, .tile:hover, .a-card:hover, a.card:hover, .card.hover:hover, .feature:hover, .soc-tile:hover { transform: none; box-shadow: none; }
+.a-card:hover .thumb img, .feature:hover .thumb img { transform: none; }
+.a-card:hover, a.card:hover, .tile:hover { border-color: var(--ink-3); }
+.index-row:hover { padding-left: 4px; }
+.hero-float { display: none !important; }
+
+/* cards: picture, tag, title */
+.a-card p, .a-card .thumb .num, .tile .num, .tile p, .index-row p, .feature p { display: none !important; }
+.a-card .a-body { padding: 16px 18px 18px; gap: 8px; }
+.a-card h3 { font-size: 1.08rem; }
+.a-card .meta { padding-top: 2px; }
+.tile { padding: 22px; }
+.tile h3 { font-size: 1.25rem; }
+.tile.t1 h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.btn { border-radius: 8px; }
+.chip { border-radius: 6px; }
+.map-teaser::before, .site-footer::before, .hero h1 em::after { display: none; }
+.map-teaser { grid-template-columns: .8fr 1.2fr; padding: clamp(22px, 3vw, 36px); }
+section[data-fold] { padding: 0; }
+section[data-fold] + section[data-fold] details.fold { border-top: 0; }
+details.fold { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+details.fold > summary { cursor: pointer; padding: 22px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "+"; font: 400 1.6rem/1 var(--sans-en); color: var(--ink-3); }
+details.fold[open] > summary::after { content: "–"; }
+details.fold > summary h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+details.fold[open] { padding-bottom: clamp(32px, 5vw, 56px); }
+section[data-fold] .wrap { display: block; }
+details.fold > summary h2 { font-size: clamp(1.2rem, 2vw, 1.5rem) !important; margin: 0 !important; max-width: none; }
