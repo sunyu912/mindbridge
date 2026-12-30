@@ -29,14 +29,17 @@
   .ls-sec h2 em { font: 400 1.5rem/1 "Caveat Brush", cursive; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--tc); color: #fff; flex-shrink: 0; }
   .ls-sec h2 small { font-size: .55em; font-weight: 500; color: var(--ink-3); margin-left: auto; }
   .ls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-  .vo { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 16px; display: grid; grid-template-columns: 52px 1fr; gap: 4px 13px; align-items: center; position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
-  .vo:hover { border-color: var(--gc); transform: translateY(-2px); }
-  .vo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gc); }
-  .vo .av { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--gc); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; filter: url(#lsCray); }
-  .vo h3 { font-size: 1.02rem; margin: 0; line-height: 1.3; }
+  .vo { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .vo:hover { border-color: var(--gc); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .vo .pic { position: relative; aspect-ratio: 16 / 10; background: var(--paper-2); overflow: hidden; }
+  .vo .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .vo:hover .pic img { transform: scale(1.05); }
+  .vo .pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--gc); }
+  .vo .g { position: absolute; left: 10px; top: 10px; font-size: .74rem; font-weight: 700; color: #fff; background: var(--gc); padding: 3px 10px; border-radius: 999px; }
+  .vo .bd { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .vo h3 { font-size: 1.04rem; margin: 0; line-height: 1.3; }
   .vo p { margin: 0; font-size: .86rem; color: var(--ink-2); line-height: 1.4; }
-  .vo .ft { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
-  .vo .g { font-size: .74rem; font-weight: 700; color: var(--gc); letter-spacing: .03em; margin-right: auto; }
+  .vo .ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: auto; padding-top: 10px; }
   .vo .cp, .vo .go { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
   .vo .cp:hover, .vo .go:hover { border-color: var(--ink); }
   .vo .cp em { font-style: normal; color: #ff2442; }
@@ -53,14 +56,13 @@
   html[data-theme="dark"] .ls-how a { background: var(--card); }
   @media (max-width: 600px) {
     .ls-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .ls-chip { white-space: nowrap; flex-shrink: 0; }
-    .ls-grid { grid-template-columns: 1fr; gap: 10px; } .ls-how { grid-template-columns: repeat(2, 1fr); }
+    .ls-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .vo .bd { padding: 10px 11px 11px; } .vo h3 { font-size: .95rem; } .vo p { font-size: .8rem; } .vo .cp, .vo .go { font-size: .74rem; padding: 4px 9px; } .vo .g { font-size: .68rem; left: 7px; top: 7px; } .ls-how { grid-template-columns: repeat(2, 1fr); }
     .ls-sec h2 small { display: none; }
   }
 </style>
 </head>
 <body>
 <header id="site-header"></header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lsCray"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 
 <main id="main">
   <section class="ls-top">
@@ -106,7 +108,7 @@
 
 <footer id="site-footer"></footer>
 
-<script src="data/voices.js?v=1"></script>
+<script src="data/voices.js?v=2"></script>
 <script src="js/site.js?v=17"></script>
 <script>
 (function () {
@@ -114,11 +116,11 @@
   var G = { self: { zh: "自闭症人士", en: "Autistic people", c: "#e2512b" }, family: { zh: "家庭", en: "Families", c: "#f08a1c" }, org: { zh: "公益机构", en: "Non-profits", c: "#1f5fbf" },
     art: { zh: "艺术", en: "Art", c: "#2a9fc9" }, youth: { zh: "学生与志愿者", en: "Students & volunteers", c: "#3fa652" }, pro: { zh: "专业", en: "Professionals", c: "#7a5bb5" }, biz: { zh: "商业", en: "Business", c: "#d99a12" } };
   var state = "";
-  function card(v) {
-    var g = G[v.g], first = Array.from(v.n.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, ""))[0] || "星";
-    return '<article class="vo" data-g="' + v.g + '" style="--gc:' + g.c + '"><span class="av" aria-hidden="true">' + esc(first.toUpperCase()) + "</span><h3>" + esc(v.n) + "</h3><p>" + bi(v) + '</p><div class="ft"><span class="g">' + bi(g) + "</span>" +
+  function card(v, i) {
+    var g = G[v.g];
+    return '<article class="vo" data-g="' + v.g + '" style="--gc:' + g.c + '"><div class="pic"><img src="assets/voices/' + esc(v.img) + '.jpg" alt="" loading="lazy"><span class="g">' + bi(g) + '</span></div><div class="bd"><h3>' + esc(v.n) + "</h3><p>" + bi(v) + '</p><div class="ft">' +
       (v.place ? '<a class="go" href="place.html?id=' + encodeURIComponent(v.place) + '">' + bi({ zh: "地图上看 →", en: "On the map →" }) + "</a>" : "") +
-      (v.id ? '<button type="button" class="cp" data-copy="' + esc(v.id) + '" data-app-zh="小红书" data-app-en="Xiaohongshu"><em>' + bi({ zh: "复制账号", en: "Copy ID" }) + "</em></button>" : "") + "</div></article>";
+      (v.id ? '<button type="button" class="cp" data-copy="' + esc(v.id) + '" data-app-zh="小红书" data-app-en="Xiaohongshu"><em>' + bi({ zh: "复制账号", en: "Copy ID" }) + "</em></button>" : "") + "</div></div></article>";
   }
   document.querySelectorAll(".ls-grid").forEach(function (el) { el.innerHTML = V.filter(function (v) { return v.tab === el.dataset.tab; }).map(card).join(""); });
   document.getElementById("lsN").textContent = document.getElementById("lsN2").textContent = V.length;

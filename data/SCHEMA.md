@@ -70,3 +70,4 @@ Do not add anyone's personal name, photo or story to this file.
 ## `data/voices.js` — 同行清单 (list.html)
 
 `window.MB_VOICES`: `{ n, id?, tab: see|join|support, g: self|family|org|art|youth|pro|biz, zh, en, place? }`. `id` is the account ID people copy and search in the app; leave it out when the ID is a private contact. `place` links to a map place id.
+`img` names the card picture, `assets/voices/<img>.jpg`.
