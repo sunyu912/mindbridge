@@ -66,3 +66,7 @@ Do not add anyone's personal name, photo or story to this file.
 ## Videos (`data/media.js`)
 
 `MB_MEDIA[placeId] = { accounts: [{p, name, url?}], videos: [{url, title, outlet, date}] }`. Accounts must be the place's or its operator's own and named by a public source; an account without `url` (视频号, 公众号) gets a copy-name button. Videos must play without login. No personal accounts of staff or families.
+
+## `data/voices.js` — 同行清单 (list.html)
+
+`window.MB_VOICES`: `{ n, id?, tab: see|join|support, g: self|family|org|art|youth|pro|biz, zh, en, place? }`. `id` is the account ID people copy and search in the app; leave it out when the ID is a private contact. `place` links to a map place id.

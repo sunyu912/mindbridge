@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同行清单 · MindBridge</title>
+<meta name="mb-title-zh" content="同行清单 · MindBridge">
+<meta name="mb-title-en" content="The List · MindBridge">
+<meta name="description" content="同行清单：值得关注的真实故事、可以参加的活动和支持的方式。Real stories to follow, events to join and ways to support.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css?v=22">
+<script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
+<style>
+  .ls-top { padding: 26px 0 8px; }
+  .ls-top h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 6px; }
+  .ls-top p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+  .ls-top p b { font-family: var(--display, inherit); color: var(--terra); font-size: 1.25em; }
+  .ls-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+  .ls-chip { font: inherit; font-size: .9rem; font-weight: 600; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .ls-chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gc, var(--rainbow)); }
+  .ls-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper, #fff); }
+
+  .ls-sec { padding: 34px 0 6px; scroll-margin-top: 80px; }
+  .ls-sec h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 16px; }
+  .ls-sec h2 em { font: 400 1.5rem/1 "Caveat Brush", cursive; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--tc); color: #fff; flex-shrink: 0; }
+  .ls-sec h2 small { font-size: .55em; font-weight: 500; color: var(--ink-3); margin-left: auto; }
+  .ls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .vo { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 16px; display: grid; grid-template-columns: 52px 1fr; gap: 4px 13px; align-items: center; position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
+  .vo:hover { border-color: var(--gc); transform: translateY(-2px); }
+  .vo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gc); }
+  .vo .av { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--gc); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; filter: url(#lsCray); }
+  .vo h3 { font-size: 1.02rem; margin: 0; line-height: 1.3; }
+  .vo p { margin: 0; font-size: .86rem; color: var(--ink-2); line-height: 1.4; }
+  .vo .ft { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .vo .g { font-size: .74rem; font-weight: 700; color: var(--gc); letter-spacing: .03em; margin-right: auto; }
+  .vo .cp, .vo .go { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .vo .cp:hover, .vo .go:hover { border-color: var(--ink); }
+  .vo .cp em { font-style: normal; color: #ff2442; }
+  .vo .cp.ok { border-color: var(--sage); } .vo .cp.ok em { color: var(--sage); }
+  .vo .go { background: var(--gc); border-color: var(--gc); color: #fff; }
+  .vo[hidden] { display: none; }
+
+  .ls-how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 20px; }
+  .ls-how a { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 18px 8px 16px; border-radius: 20px; background: var(--hb); color: var(--ink); text-decoration: none; font-weight: 700; font-size: .98rem; transition: transform .2s; }
+  .ls-how a:hover { transform: translateY(-3px); }
+  .ls-how svg { width: 42px; height: 42px; padding: 10px; border-radius: 50%; background: var(--hc); color: #fff; box-sizing: border-box; }
+  .ls-how small { font-weight: 500; font-size: .78rem; color: var(--ink-2); }
+  .ls-note { font-size: .82rem; color: var(--ink-3); margin: 22px 0 0; }
+  html[data-theme="dark"] .ls-how a { background: var(--card); }
+  @media (max-width: 600px) {
+    .ls-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .ls-chip { white-space: nowrap; flex-shrink: 0; }
+    .ls-grid { grid-template-columns: 1fr; gap: 10px; } .ls-how { grid-template-columns: repeat(2, 1fr); }
+    .ls-sec h2 small { display: none; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lsCray"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+
+<main id="main">
+  <section class="ls-top">
+    <div class="wrap">
+      <h1><span lang="zh-CN">同行清单</span><span lang="en">The List</span></h1>
+      <p><span lang="zh-CN"><b id="lsN"></b> 个真实账号：看见、参与、支持。</span><span lang="en"><b id="lsN2"></b> real accounts: see, join, support.</span></p>
+      <div class="ls-tabs">
+        <a class="ls-tab" href="#see" style="--tc:#e2512b"><img src="assets/list-see.jpg" alt=""><em>1</em><span class="t"><span><span lang="zh-CN">看故事</span><span lang="en">See</span></span><i data-n="see"></i></span></a>
+        <a class="ls-tab" href="#join" style="--tc:#3fa652"><img src="assets/list-join.jpg" alt=""><em>2</em><span class="t"><span><span lang="zh-CN">去参与</span><span lang="en">Join</span></span><i data-n="join"></i></span></a>
+        <a class="ls-tab" href="#support" style="--tc:#1f5fbf"><img src="assets/list-support.jpg" alt=""><em>3</em><span class="t"><span><span lang="zh-CN">来支持</span><span lang="en">Support</span></span><i data-n="support"></i></span></a>
+      </div>
+      <div class="ls-chips" id="lsChips" role="group" aria-label="Filter / 筛选"></div>
+    </div>
+  </section>
+
+  <section class="ls-sec" id="see" style="--tc:#e2512b"><div class="wrap">
+    <h2><em>1</em><span><span lang="zh-CN">看故事</span><span lang="en">See the stories</span></span><small><span lang="zh-CN">他们自己讲的日常</span><span lang="en">Everyday life, told first-hand</span></small></h2>
+    <div class="ls-grid" data-tab="see"></div>
+  </div></section>
+
+  <section class="ls-sec" id="join" style="--tc:#3fa652"><div class="wrap">
+    <h2><em>2</em><span><span lang="zh-CN">去参与</span><span lang="en">Join in</span></span><small><span lang="zh-CN">画展、音乐会、夏令营、志愿活动</span><span lang="en">Art shows, concerts, camps, volunteering</span></small></h2>
+    <div class="ls-grid" data-tab="join"></div>
+  </div></section>
+
+  <section class="ls-sec" id="support" style="--tc:#1f5fbf"><div class="wrap">
+    <h2><em>3</em><span><span lang="zh-CN">来支持</span><span lang="en">Support</span></span><small><span lang="zh-CN">四种马上能做的事</span><span lang="en">Four things you can do today</span></small></h2>
+    <div class="ls-how">
+      <a href="#see" style="--hc:#e2512b;--hb:#fdeee8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg><span><span lang="zh-CN">关注</span><span lang="en">Follow</span></span><small><span lang="zh-CN">点一个关注</span><span lang="en">One tap</span></small></a>
+      <a href="#see" style="--hc:#f08a1c;--hb:#fef1e0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7h16v-7M12 15V3M7.5 7.5 12 3l4.5 4.5"/></svg><span><span lang="zh-CN">转发</span><span lang="en">Share</span></span><small><span lang="zh-CN">让更多人看见</span><span lang="en">Help it travel</span></small></a>
+      <a href="map.html" style="--hc:#1f5fbf;--hb:#e8f0fb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span><span lang="zh-CN">到店</span><span lang="en">Visit</span></span><small><span lang="zh-CN">去公益店消费</span><span lang="en">Buy at a shop</span></small></a>
+      <a href="volunteer.html" style="--hc:#3fa652;--hb:#eaf5ec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L4 14a1.6 1.6 0 0 1 2.6-1.800L7 13"/></svg><span><span lang="zh-CN">报名</span><span lang="en">Sign up</span></span><small><span lang="zh-CN">参加活动、做志愿者</span><span lang="en">Events and volunteering</span></small></a>
+    </div>
+    <div class="ls-grid" data-tab="support"></div>
+    <p class="ls-note"><span lang="zh-CN">账号由社群伙伴推荐整理（2026年12月）。复制账号后，到小红书里搜索。内容归各账号所有。</span><span lang="en">Accounts recommended by community partners (Dec 2026). Copy an ID, then search for it in Xiaohongshu. Content belongs to each account.</span></p>
+  </div></section>
+
+  <section class="section-tight"><div class="wrap"><div class="cta-band reveal">
+    <div><h2><span lang="zh-CN">还有值得推荐的账号？</span><span lang="en">Know an account we should add?</span></h2></div>
+    <div class="btn-row" style="justify-content:flex-end"><a class="btn" href="suggest.html"><span lang="zh-CN">告诉我们</span><span lang="en">Tell us</span></a><a class="btn btn-ghost" href="map.html"><span lang="zh-CN">打开星光地图</span><span lang="en">Open the map</span></a></div>
+  </div></div></section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="data/voices.js?v=1"></script>
+<script src="js/site.js?v=17"></script>
+<script>
+(function () {
+  var V = window.MB_VOICES || [], esc = MB.esc, bi = MB.bi;
+  var G = { self: { zh: "自闭症人士", en: "Autistic people", c: "#e2512b" }, family: { zh: "家庭", en: "Families", c: "#f08a1c" }, org: { zh: "公益机构", en: "Non-profits", c: "#1f5fbf" },
+    art: { zh: "艺术", en: "Art", c: "#2a9fc9" }, youth: { zh: "学生与志愿者", en: "Students & volunteers", c: "#3fa652" }, pro: { zh: "专业", en: "Professionals", c: "#7a5bb5" }, biz: { zh: "商业", en: "Business", c: "#d99a12" } };
+  var state = "";
+  function card(v) {
+    var g = G[v.g], first = Array.from(v.n.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, ""))[0] || "星";
+    return '<article class="vo" data-g="' + v.g + '" style="--gc:' + g.c + '"><span class="av" aria-hidden="true">' + esc(first.toUpperCase()) + "</span><h3>" + esc(v.n) + "</h3><p>" + bi(v) + '</p><div class="ft"><span class="g">' + bi(g) + "</span>" +
+      (v.place ? '<a class="go" href="place.html?id=' + encodeURIComponent(v.place) + '">' + bi({ zh: "地图上看 →", en: "On the map →" }) + "</a>" : "") +
+      (v.id ? '<button type="button" class="cp" data-copy="' + esc(v.id) + '" data-app-zh="小红书" data-app-en="Xiaohongshu"><em>' + bi({ zh: "复制账号", en: "Copy ID" }) + "</em></button>" : "") + "</div></article>";
+  }
+  document.querySelectorAll(".ls-grid").forEach(function (el) { el.innerHTML = V.filter(function (v) { return v.tab === el.dataset.tab; }).map(card).join(""); });
+  document.getElementById("lsN").textContent = document.getElementById("lsN2").textContent = V.length;
+  document.querySelectorAll("[data-n]").forEach(function (el) { el.textContent = V.filter(function (v) { return v.tab === el.dataset.n; }).length; });
+  var chips = document.getElementById("lsChips");
+  chips.innerHTML = '<button type="button" class="ls-chip" data-g="" aria-pressed="true">' + bi({ zh: "全部", en: "All" }) + "</button>" + Object.keys(G).map(function (k) {
+    return '<button type="button" class="ls-chip" data-g="' + k + '" aria-pressed="false" style="--gc:' + G[k].c + '">' + bi(G[k]) + "</button>"; }).join("");
+  chips.addEventListener("click", function (e) {
+    var b = e.target.closest(".ls-chip"); if (!b) return; state = b.dataset.g;
+    chips.querySelectorAll(".ls-chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+    document.querySelectorAll(".vo").forEach(function (c) { c.hidden = !!state && c.dataset.g !== state; });
+    document.querySelectorAll(".ls-sec").forEach(function (s) { var g = s.querySelector(".ls-grid"); s.style.display = g.querySelector(".vo:not([hidden])") ? "" : "none"; });
+  });
+})();
+</script>
+</body>
+</html>

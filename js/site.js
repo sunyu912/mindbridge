@@ -82,6 +82,7 @@
   var NAV = [
     { href: "knowledge.html", zh: "自闭症知识", en: "Understanding Autism" },
     { href: "map.html", zh: "星光地图", en: "Map" },
+    { href: "list.html", zh: "同行清单", en: "The List" },
     { href: "education.html", zh: "教育支持", en: "Education" },
     { href: "employment.html", zh: "就业与生活", en: "Work & Life" },
     { href: "volunteer.html", zh: "志愿者中心", en: "Volunteer" },
