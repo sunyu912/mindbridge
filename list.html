@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=22">
+<link rel="stylesheet" href="css/site.css?v=23">
 <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("mb-lang");d.dataset.lang=q||s||"zh";d.lang=d.dataset.lang==="en"?"en":"zh-CN";d.dataset.size=localStorage.getItem("mb-size")||"m";d.dataset.calm=localStorage.getItem("mb-calm")||"off";var t=localStorage.getItem("mb-theme");if(t&&t!=="auto")d.dataset.theme=t;}catch(e){d.dataset.lang="zh";}})();</script>
 <style>
   .ls-top { padding: 26px 0 8px; }
@@ -43,7 +43,6 @@
   .vo .cp, .vo .go { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
   .vo .cp:hover, .vo .go:hover { border-color: var(--ink); }
   .vo .cp em { font-style: normal; color: #ff2442; }
-  .vo .cp.ok { border-color: var(--sage); } .vo .cp.ok em { color: var(--sage); }
   .vo .go { background: var(--gc); border-color: var(--gc); color: #fff; }
   .vo[hidden] { display: none; }
 
@@ -97,7 +96,7 @@
       <a href="volunteer.html" style="--hc:#3fa652;--hb:#eaf5ec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L4 14a1.6 1.6 0 0 1 2.6-1.800L7 13"/></svg><span><span lang="zh-CN">报名</span><span lang="en">Sign up</span></span><small><span lang="zh-CN">参加活动、做志愿者</span><span lang="en">Events and volunteering</span></small></a>
     </div>
     <div class="ls-grid" data-tab="support"></div>
-    <p class="ls-note"><span lang="zh-CN">账号由社群伙伴推荐整理（2026年12月）。复制账号后，到小红书里搜索。内容归各账号所有。</span><span lang="en">Accounts recommended by community partners (Dec 2026). Copy an ID, then search for it in Xiaohongshu. Content belongs to each account.</span></p>
+    <p class="ls-note"><span lang="zh-CN">账号由社群伙伴推荐整理（2026年12月）。点“打开小红书”会搜索这个账号（账号 ID 已同时复制）。内容归各账号所有。</span><span lang="en">Accounts recommended by community partners (Dec 2026). “Open in Xiaohongshu” searches for the account (its ID is copied too). Content belongs to each account.</span></p>
   </div></section>
 
   <section class="section-tight"><div class="wrap"><div class="cta-band reveal">
@@ -108,8 +107,8 @@
 
 <footer id="site-footer"></footer>
 
-<script src="data/voices.js?v=2"></script>
-<script src="js/site.js?v=17"></script>
+<script src="data/voices.js?v=3"></script>
+<script src="js/site.js?v=18"></script>
 <script>
 (function () {
   var V = window.MB_VOICES || [], esc = MB.esc, bi = MB.bi;
@@ -120,11 +119,22 @@
     var g = G[v.g];
     return '<article class="vo" data-g="' + v.g + '" style="--gc:' + g.c + '"><div class="pic"><img src="assets/voices/' + esc(v.img) + '.jpg" alt="" loading="lazy"><span class="g">' + bi(g) + '</span></div><div class="bd"><h3>' + esc(v.n) + "</h3><p>" + bi(v) + '</p><div class="ft">' +
       (v.place ? '<a class="go" href="place.html?id=' + encodeURIComponent(v.place) + '">' + bi({ zh: "地图上看 →", en: "On the map →" }) + "</a>" : "") +
-      (v.id ? '<button type="button" class="cp" data-copy="' + esc(v.id) + '" data-app-zh="小红书" data-app-en="Xiaohongshu"><em>' + bi({ zh: "复制账号", en: "Copy ID" }) + "</em></button>" : "") + "</div></div></article>";
+      (v.id ? '<a class="cp" target="_blank" rel="noopener" data-xhs="' + esc(v.id) + '" href="https://www.xiaohongshu.com/search_result?keyword=' + encodeURIComponent(v.id) + '&type=user"><em>' + bi({ zh: "打开小红书 ↗", en: "Open in Xiaohongshu ↗" }) + "</em></a>" : "") + "</div></div></article>";
   }
   document.querySelectorAll(".ls-grid").forEach(function (el) { el.innerHTML = V.filter(function (v) { return v.tab === el.dataset.tab; }).map(card).join(""); });
   document.getElementById("lsN").textContent = document.getElementById("lsN2").textContent = V.length;
   document.querySelectorAll("[data-n]").forEach(function (el) { el.textContent = V.filter(function (v) { return v.tab === el.dataset.n; }).length; });
+  /* Phones: try the Xiaohongshu app first (search for the account ID); if the app does not take over, open the web search. The ID is copied either way. */
+  document.addEventListener("click", function (e) {
+    var l = e.target.closest && e.target.closest("a[data-xhs]"); if (!l) return;
+    var id = l.dataset.xhs;
+    try { navigator.clipboard && navigator.clipboard.writeText(id).catch(function () {}); } catch (err) {}
+    if (!/Android|iPhone|iPad|iPod|HarmonyOS/i.test(navigator.userAgent)) return;
+    e.preventDefault();
+    var web = l.href, t = setTimeout(function () { if (!document.hidden) location.href = web; }, 1400);
+    document.addEventListener("visibilitychange", function once() { if (document.hidden) clearTimeout(t); document.removeEventListener("visibilitychange", once); });
+    location.href = "xhsdiscover://search/result?keyword=" + encodeURIComponent(id);
+  });
   var chips = document.getElementById("lsChips");
   chips.innerHTML = '<button type="button" class="ls-chip" data-g="" aria-pressed="true">' + bi({ zh: "全部", en: "All" }) + "</button>" + Object.keys(G).map(function (k) {
     return '<button type="button" class="ls-chip" data-g="' + k + '" aria-pressed="false" style="--gc:' + G[k].c + '">' + bi(G[k]) + "</button>"; }).join("");

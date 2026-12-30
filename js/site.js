@@ -83,12 +83,15 @@
     { href: "knowledge.html", zh: "自闭症知识", en: "Understanding Autism" },
     { href: "map.html", zh: "星光地图", en: "Map" },
     { href: "list.html", zh: "同行清单", en: "The List" },
-    { href: "education.html", zh: "教育支持", en: "Education" },
-    { href: "employment.html", zh: "就业与生活", en: "Work & Life" },
-    { href: "volunteer.html", zh: "志愿者中心", en: "Volunteer" },
-    { href: "shop.html", zh: "社群商店", en: "Shop" },
-    { href: "partners.html", zh: "社群伙伴", en: "Partners" },
-    { href: "about.html", zh: "关于项目", en: "About" }
+    { zh: "教育与就业", en: "Learn & Work", sub: [
+      { href: "education.html", zh: "教育支持", en: "Education" },
+      { href: "employment.html", zh: "就业与生活", en: "Work & Life" }] },
+    { zh: "一起参与", en: "Take Part", sub: [
+      { href: "volunteer.html", zh: "志愿者中心", en: "Volunteer" },
+      { href: "shop.html", zh: "社群商店", en: "Shop" }] },
+    { zh: "关于", en: "About", sub: [
+      { href: "about.html", zh: "关于项目", en: "About the project" },
+      { href: "partners.html", zh: "社群伙伴", en: "Partners" }] }
   ];
 
   function currentPage() {
@@ -105,8 +108,11 @@
 
   function header() {
     var cur = currentPage();
+    var link = function (n) { return '<a href="' + n.href + '"' + (n.href === cur ? ' aria-current="page"' : "") + ">" + bi(n) + "</a>"; };
     var links = NAV.map(function (n) {
-      return '<a href="' + n.href + '"' + (n.href === cur ? ' aria-current="page"' : "") + ">" + bi(n) + "</a>";
+      if (!n.sub) return link(n);
+      var on = n.sub.some(function (c) { return c.href === cur; });
+      return '<div class="nav-g' + (on ? " on" : "") + '"><button type="button" aria-haspopup="true" aria-expanded="false">' + bi(n) + '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-sub">' + n.sub.map(link).join("") + "</div></div>";
     }).join("");
     return (
       '<a class="skip" href="#main">' + bi({ zh: "跳到主要内容", en: "Skip to content" }) + "</a>" +
@@ -390,6 +396,13 @@
     syncTheme();
 
     var menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest(".nav-g > button"); if (!b) return;
+      var g = b.parentNode, open = !g.classList.contains("open");
+      nav.querySelectorAll(".nav-g.open").forEach(function (x) { x.classList.remove("open"); x.firstChild.setAttribute("aria-expanded", "false"); });
+      g.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".nav-g")) nav.querySelectorAll(".nav-g.open").forEach(function (x) { x.classList.remove("open"); x.firstChild.setAttribute("aria-expanded", "false"); }); });
     if (menuBtn) menuBtn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));

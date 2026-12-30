@@ -4,9 +4,9 @@
    ========================================================= */
 
 /* 阿里巴巴普惠体 2.0 — subset to the characters this site uses (tools/subset_font.py), self-hosted. */
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2?v=4") format("woff2"); }
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2?v=4") format("woff2"); }
-@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2?v=4") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-400.woff2?v=5") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-500.woff2?v=5") format("woff2"); }
+@font-face { font-family: "Alibaba PuHuiTi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/puhuiti-700.woff2?v=5") format("woff2"); }
 
 :root {
   --paper: #fbf7f0;
@@ -195,6 +195,18 @@ html[data-lang="zh"] .eyebrow { letter-spacing: .2em; }
 }
 .nav a:hover { background: var(--paper-2); color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.nav-g { position: relative; }
+.nav-g > button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: .9rem; font-weight: 500; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.nav-g > button svg { width: 11px; height: 11px; transition: transform .2s; }
+.nav-g > button:hover, .nav-g.open > button { background: var(--paper-2); color: var(--ink); }
+.nav-g.on > button { background: var(--ink); color: var(--paper); }
+.nav-g.open > button svg { transform: rotate(180deg); }
+.nav-sub { display: none; position: absolute; right: 0; top: 100%; padding-top: 8px; z-index: 60; }
+.nav-sub::before { content: ""; position: absolute; inset: 8px 0 0 0; background: var(--card, var(--paper)); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); }
+.nav-sub a { position: relative; display: block; margin: 0 6px; }
+.nav-sub a:first-child { margin-top: 14px; } .nav-sub a:last-child { margin-bottom: 6px; }
+.nav-g.open .nav-sub { display: block; }
+@media (hover: hover) and (min-width: 1081px) { .nav-g:hover .nav-sub, .nav-g:focus-within .nav-sub { display: block; } }
 .header-tools { display: flex; align-items: center; gap: 8px; }
 .lang-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); }
 .lang-switch button {
@@ -235,6 +247,11 @@ html[data-lang="zh"] .eyebrow { letter-spacing: .2em; }
     background: var(--paper); border-bottom: 1px solid var(--line); padding: 12px 20px 20px; gap: 4px; box-shadow: var(--shadow-lg);
   }
   .nav.open a { padding: 14px 16px; font-size: 1.05rem; }
+  .nav.open .nav-g > button { display: none; }
+  .nav.open .nav-sub { display: block; position: static; padding: 0; }
+  .nav.open .nav-sub::before { display: none; }
+  .nav.open .nav-sub a, .nav.open .nav-sub a:first-child, .nav.open .nav-sub a:last-child { margin: 0; }
+  .nav.open .nav-g { display: contents; }
 }
 
 /* ---------- Footer ---------- */
