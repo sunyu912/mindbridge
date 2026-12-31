@@ -84,8 +84,10 @@
   map.on("click focus", function () { map.scrollWheelZoom.enable(); });
   map.on("mouseout blur", function () { map.scrollWheelZoom.disable(); });
 
+  map.on("popupopen popupclose", function (e) { map.getContainer().classList.toggle("pop-open", e.type === "popupopen"); });
+
   var cluster = L.markerClusterGroup({
-    showCoverageOnHover: false, maxClusterRadius: 44, spiderfyOnMaxZoom: true, animate: !calm(),
+    showCoverageOnHover: false, removeOutsideVisibleBounds: false, maxClusterRadius: 44, spiderfyOnMaxZoom: true, animate: !calm(),
     iconCreateFunction: function (c) { return L.divIcon({ html: '<div class="cluster">' + c.getChildCount() + "</div>", className: "", iconSize: [42, 42] }); }
   }).addTo(map);
   var markers = {};
@@ -94,7 +96,13 @@
       title: p.name.zh, alt: p.name.zh + " " + p.name.en, keyboard: true,
       icon: MB.pin(p.cat, hasVideo(p))
     });
-    m.bindPopup(function () { return popup(p); }, { maxWidth: 340, autoPanPadding: [24, 24] });
+    // the card must fit inside the map (phones): otherwise auto-pan pushes the pin out of view and the card closes
+    m.bindPopup(function () {
+      var s = map.getSize(), o = m.getPopup().options;
+      o.maxWidth = Math.max(220, Math.min(340, s.x - 56));
+      o.maxHeight = Math.max(200, s.y - 96);
+      return popup(p);
+    }, { maxWidth: 340, autoPanPadding: [12, 12] });
     m.on("popupopen", function () { mark(p.id, false); });
     markers[p.id] = m;
   });
@@ -140,7 +148,12 @@
   });
   $("region").addEventListener("change", function () { state.region = this.value; map.closePopup(); render(); });
   $("q").addEventListener("input", function () { state.q = this.value; render(); });
-  $("list").addEventListener("click", function (e) { var b = e.target.closest(".place"); if (b) open(b.dataset.id); });
+  $("list").addEventListener("click", function (e) { var b = e.target.closest(".place"); if (!b) return;
+    var id = b.dataset.id; open(id);
+    // phones: the list sits under the map, so bring the map (and its card) back into view
+    var r = $("map").getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) $("map").scrollIntoView({ block: "center", behavior: "instant" });
+  });
   document.querySelectorAll("[data-go]").forEach(function (a) {
     a.addEventListener("click", function () { state.cat = a.dataset.go; state.region = ""; drawCats(); drawRegions(); render(); });
   });
